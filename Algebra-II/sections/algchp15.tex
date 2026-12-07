@@ -1,0 +1,104 @@
+\section{A more general result}
+
+\begin{lemma}\emph{}
+\begin{itemize}
+\item[i)] Let \(G\) be a cyclic group of order \(n\). Then \(G \cong \mathbb{Z} / n\).
+\item[ii)] Let \(G\) be a group of prime order \(p\). Then \(G\) is cyclic, so that \(G \cong \mathbb{Z} / p\).
+\end{itemize}
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\section{Direct Products}
+
+\begin{definition}[Direct Product]
+  If \(G\) and \(H\) are two groups, their direct product is
+
+\[
+G \times H=\{(g, h) \in G \times H\},
+\]
+
+where the binary operation is defined component-wise, in terms of the operations in \(G\) and \(H\), i.e.
+
+\[
+\left(g_1, h_1\right)\left(g_2, h_2\right)=\left(g_1 g_2, h_1 h_2\right) .
+\]
+\end{definition}
+
+\begin{remark}
+  To quickly disprove an isomorhpism, just show that \emph{order} is not preserved
+\end{remark}
+
+\section{Proving \(D_3 \cong S_3\)}
+
+\begin{proofidea}
+ We will use the preservation of order to create a suitable map between elements. We will then check the finite number of compositions (under isomorphism assumptions) to show that this map reaches all elements. Finally, we will ensure the identity $s rs = r^2$ is prserved. 
+\end{proofidea}
+
+\begin{formalproof}
+ \begin{itemize}
+   \item \(D_3 = \{ e,r,r^2,srs, r^2s\}\)
+   \item \(S_3 = \{e,(12),(23),(13),(123),(132)\}\)
+ \end{itemize} 
+
+ Let $\phi$ be a homomorphism between $D_3$ and $S_3$. Then it is determined by $ \phi(r)$ and $\phi(s)$. Element order is preserved if this map is an isomorphism annd so we know
+
+ \[
+ | \phi(r) | = 3, \quad | \phi(s) | =2 
+ .\] 
+
+ Using this, we define:
+
+ \[
+ \phi(r) = (123), \quad \phi(s) = (12)
+ .\] 
+
+ It follows that if \(\phi\) is a homomorphism, then we have \(\phi(e) = e\) and :
+
+\[
+\begin{align*}
+  \phi(r^2) &= \phi(r)\phi(r) = (123)^2 = (132)\\
+  \phi(r^2s) &= \phi(r^2)\phi(s) = (132)(12) = (23)\\
+  \phi(rs) &= \phi(r)\phi(s) = (123)(12) = (13)
+\end{align*}
+.\] 
+Finally, we ensure that \(\phi\) is well defined by confirming identities are held:
+\[
+\begin{align*}
+  \phi(srs) &= \phi(s) \phi(sr)\\
+            &= (12)(123)(12)\\
+            &= (12)(13)\\
+            &= (132) = \phi(r^2).
+\end{align*}
+\] 
+\end{formalproof}
+
+\begin{remark}
+  The geometric intepretation is that \(D_3\) is the collection of operations acting on the symmetries of a triangle. This permutes the triangle by changing the order of vertices. The new order can then be determined as a permutation in \(S_3\)
+\end{remark}
+
+\section{List of some small order groups}
+\begin{centering}
+ 
+\begin{tabular}[t]{|l|l|}
+\hline Order & Groups \\
+\hline 1 & \(\mathbb{Z} / 1=\{\overline{0}\}=\{1\}\) \\
+\hline 2 & \(\mathbb{Z} / 2\) \\
+\hline 3 & \(\mathbb{Z} / 3\) \\
+\hline 4 & \(\mathbb{Z} / 4, D_2 \cong \mathbb{Z} / 2 \times \mathbb{Z} / 2\) \\
+\hline 5 & \(\mathbb{Z} / 5\) \\
+\hline 6 & \(\mathbb{Z} / 6, S_3 \cong D_3\) \\
+\hline 7 & \(\mathbb{Z} / 7\) \\
+\hline 8 & \(\mathbb{Z} / 8, \mathbb{Z} / 2 \times \mathbb{Z} / 4,(\mathbb{Z} / 2)^3, D_4, Q_8\) \\
+\hline
+\end{tabular}
+
+\end{centering}
+
+

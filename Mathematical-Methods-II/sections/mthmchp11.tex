@@ -1,0 +1,734 @@
+
+\section{Motivation for Green's Method}
+
+\subsection{Green's Function from Eigenfunction Expansions}
+
+Consider the inhomogeneous boundary value problem
+\[
+Ly=f,
+\]
+with eigenfunctions satisfying
+\[
+Ly_k=-\lambda_k y_k.
+\]
+
+From the eigenfunction expansion method, the solution can be written as
+\[
+y(x)=-\sum_{k=1}^{\infty}
+\frac{\langle f,w_k\rangle}
+{\lambda_k\langle y_k,w_k\rangle}y_k(x),
+\]
+where \(w_k\) are eigenfunctions of the adjoint operator.
+
+\begin{remark}
+This expansion requires \(\lambda_k\neq 0\). If zero is an eigenvalue, the Fredholm solvability condition must be considered.
+\end{remark}
+
+Define the normalisation constant
+\[
+n_k=\langle y_k,w_k\rangle.
+\]
+Expanding the inner product gives
+\[
+\begin{aligned}
+y(x)
+&=-\sum_{k=1}^{\infty}
+\frac{1}{\lambda_k n_k}
+\left(\int_a^b f(t)w_k(t)\,dt\right)y_k(x)\\
+&=\int_a^b
+\left(-\sum_{k=1}^{\infty}
+\frac{w_k(t)y_k(x)}{\lambda_k n_k}\right)
+f(t)\,dt.
+\end{aligned}
+\]
+
+This motivates the following definition.
+
+\begin{definition}[Green's Function]
+The Green's function \(g(x,t)\) associated with \(L\) and its boundary conditions is a function such that the solution of
+\[
+Ly=f
+\]
+can be written as
+\[
+\boxed{y(x)=\int_a^b g(x,t)f(t)\,dt.}
+\]
+
+For an eigenfunction expansion, it is given by
+\[
+g(x,t)=-\sum_{k=1}^{\infty}
+\frac{w_k(t)y_k(x)}{\lambda_k n_k}.
+\]
+\end{definition}
+
+\begin{remark}
+If \(L\) is self-adjoint, then \(w_k=y_k\), so
+\[
+g(x,t)=g(t,x).
+\]
+Thus the Green's function is symmetric.
+\end{remark}
+
+\subsection{Green's Functions as Inverse Operators}
+
+The Green's function plays the role of the inverse of a differential operator. For a matrix equation
+
+\[
+A\mathbf{x}=\mathbf{b},
+\]
+we obtain the solution using
+\[
+\mathbf{x}=A^{-1}\mathbf{b}.
+\]
+
+Similarly, the Green's function represents the inverse of \(L\):
+\[
+L^{-1}f(x)=\int_a^b g(x,t)f(t)\,dt.
+\]
+
+Once \(g\) is known, the solution can be constructed for any suitable forcing function \(f\).
+
+\subsection{Example: The One-Dimensional Laplacian}
+
+Consider the BVP
+\[
+\begin{aligned}
+-y''(x)&=f(x), &&0<x<1,\\
+y(0)&=y(1)=0.
+\end{aligned}
+\]
+
+Suppose the Green's function is
+\[
+g(x,\xi)=
+\begin{cases}
+(1-\xi)x, & 0<x<\xi,\\
+(1-x)\xi, & \xi<x<1.
+\end{cases}
+\]
+
+It has the following properties:
+
+\begin{enumerate}
+    \item \(Lg=0\) for \(x\neq \xi\).
+    \item It satisfies the homogeneous boundary conditions in \(x\).
+    \item It is continuous at \(x=\xi\).
+    \item Its first derivative has a jump at \(x=\xi\).
+\end{enumerate}
+
+These properties are characteristic of Green's functions for regular second-order linear differential operators.
+
+The corresponding solution is
+\[
+y(x)=\int_0^1 g(x,\xi)f(\xi)\,d\xi.
+\]
+
+Formally differentiating,
+\[
+\begin{aligned}
+y'(x)&=\int_0^1 g_x(x,\xi)f(\xi)\,d\xi,\\
+y''(x)&=\int_0^1 g_{xx}(x,\xi)f(\xi)\,d\xi.
+\end{aligned}
+\]
+
+The jump in \(g_x\) produces a delta function in \(g_{xx}\), allowing the second derivative to recover the forcing \(f(x)\).
+
+\section{The Delta Function}
+
+\subsection{Definition and Interpretation}
+
+Consider the stationary heat equation
+\[
+-y''(x)=f(x),\qquad 0<x<1,
+\]
+with
+\[
+y(0)=y(1)=0.
+\]
+
+Here \(f(x)\) represents a heat source density. A point source located at \(x=a\) can be represented using the Dirac delta function.
+
+\begin{definition}[Dirac Delta Function]
+The Dirac delta function \(\delta(x-a)\) is defined through its action under integration:
+\[
+\boxed{
+\int_{-\infty}^{\infty}
+\delta(x-a)f(x)\,dx=f(a).
+}
+\]
+This holds for suitable continuous test functions \(f\).
+\end{definition}
+
+\begin{remark}
+The delta function is not an ordinary function defined by its pointwise values. It is a distribution, defined by how it acts under integration: it extracts the value of the test function at \(x=a\).
+\end{remark}
+
+\subsection{Approximating the Delta Function}
+
+Consider the sequence of top-hat functions
+\[
+f_n(x)=
+\begin{cases}
+0, & |x|>1/n,\\
+n/2, & |x|\leq 1/n.
+\end{cases}
+\]
+
+Each function has unit integral:
+\[
+\int_{-\infty}^{\infty}f_n(x)\,dx=1.
+\]
+
+For every fixed \(x\neq 0\),
+\[
+f_n(x)\longrightarrow 0
+\qquad\text{as }n\to\infty.
+\]
+
+However, pointwise convergence does not describe the delta function. Instead, consider its action under integration.
+
+Let
+\[
+F(x)=\int^x f(s)\,ds.
+\]
+Then
+\[
+\begin{aligned}
+&\lim_{n\to\infty}
+\int_{-\infty}^{\infty}f_n(x-a)f(x)\,dx\\
+&=\lim_{n\to\infty}
+\frac{n}{2}\int_{a-1/n}^{a+1/n}f(x)\,dx\\
+&=\lim_{n\to\infty}
+\frac{F(a+1/n)-F(a-1/n)}{2/n}\\
+&=F'(a)=f(a).
+\end{aligned}
+\]
+
+Thus \(f_n(x-a)\) converges to \(\delta(x-a)\) in the distributional sense.
+
+\subsection{Properties of the Delta Function}
+
+\begin{definition}[Sifting Property]
+For a suitable test function \(f\),
+\[
+\int_{-\infty}^{\infty}f(x)\delta(x-a)\,dx=f(a).
+\]
+The delta function therefore extracts the value of \(f\) at its location.
+\end{definition}
+
+\begin{definition}[Heaviside Function]
+The Heaviside step function is
+\[
+H(x)=
+\begin{cases}
+0, & x<0,\\
+1, & x>0.
+\end{cases}
+\]
+The value at \(x=0\) is conventional; common choices are \(0\), \(1/2\) and \(1\).
+\end{definition}
+
+\begin{proposition}[Properties of the Delta Function]\emph{}
+\begin{enumerate}
+    \item \textbf{Scaling:}
+    \[
+    \delta(cx)=\frac{1}{|c|}\delta(x),
+    \qquad c\neq 0.
+    \]
+
+    \item \textbf{Symmetry:}
+    \[
+    \delta(-x)=\delta(x).
+    \]
+
+    \item \textbf{Composition:}
+    If \(g(x_i)=0\) and \(g'(x_i)\neq 0\), then
+    \[
+    \delta(g(x))=
+    \sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}.
+    \]
+
+    \item \textbf{Relation to the Heaviside function:}
+    \[
+    \frac{dH}{dx}=\delta(x).
+    \]
+
+    \item \textbf{Fourier representation:}
+    \[
+    \delta(x)=\frac{1}{2\pi}
+    \int_{-\infty}^{\infty}e^{ikx}\,dk.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+The Heaviside function can be expressed as the integral of the delta function:
+\[
+H(x)=\int_{-\infty}^x\delta(t)\,dt.
+\]
+
+A shifted step function \(H(x-a)\) switches on at \(x=a\). It can therefore be used to construct piecewise functions.
+\end{remark}
+
+\begin{remark}
+The Kronecker delta is the discrete analogue:
+\[
+\delta_{ij}=
+\begin{cases}
+1, & i=j,\\
+0, & i\neq j.
+\end{cases}
+\]
+It has the corresponding sifting property
+\[
+\sum_j a_j\delta_{ij}=a_i.
+\]
+\end{remark}
+
+\section{Point Sources and Jump Conditions}
+
+\subsection{Example: A Point Heat Source}
+
+Consider a unit point source at the centre of the rod:
+\[
+-y''(x)=\delta\left(x-\frac12\right),
+\qquad 0<x<1,
+\]
+with
+\[
+y(0)=y(1)=0.
+\]
+
+Since the delta function vanishes away from \(x=1/2\),
+\[
+-y''(x)=0
+\]
+on each of the intervals \(0<x<1/2\) and \(1/2<x<1\).
+
+Hence
+\[
+y(x)=
+\begin{cases}
+Ax+B, & x<1/2,\\
+Cx+D, & x>1/2.
+\end{cases}
+\]
+
+Applying the boundary conditions gives
+\[
+y(x)=
+\begin{cases}
+Ax, & x<1/2,\\
+C(x-1), & x>1/2.
+\end{cases}
+\]
+
+Two constants remain, so we require two additional conditions.
+
+\begin{method}[Deriving the Jump Condition]\emph{}
+Integrate the differential equation across the source:
+\[
+\int_{1/2^-}^{1/2^+}-y''(x)\,dx
+=
+\int_{1/2^-}^{1/2^+}
+\delta\left(x-\frac12\right)\,dx.
+\]
+
+Using the sifting property,
+\[
+[-y']_{1/2^-}^{1/2^+}=1.
+\]
+
+Therefore,
+\[
+\boxed{
+y'(1/2^+)-y'(1/2^-)=-1.
+}
+\]
+
+Equivalently,
+\[
+C-A=-1.
+\]
+\end{method}
+
+The second condition is continuity of the solution:
+\[
+[y]_{1/2^-}^{1/2^+}=0.
+\]
+
+Thus
+\[
+\frac{A}{2}=-\frac{C}{2}.
+\]
+
+Combining this with \(C=A-1\) gives
+\[
+A=\frac12,\qquad C=-\frac12.
+\]
+
+Therefore,
+\[
+\boxed{
+y(x)=
+\begin{cases}
+\frac{x}{2}, & 0<x<1/2,\\[2mm]
+-\frac{x}{2}+\frac12, & 1/2<x<1.
+\end{cases}
+}
+\]
+
+\begin{remark}
+A delta source in a second-order differential equation produces a jump in the first derivative, while the solution itself remains continuous.
+\end{remark}
+
+\subsection{Constructing the Green's Function}
+
+Return to the general heat equation
+\[
+-y''(x)=f(x),\qquad 0<x<1,
+\]
+with homogeneous boundary conditions
+\[
+y(0)=y(1)=0.
+\]
+
+Think of the forcing function as a continuous distribution of point sources. At each position \(\xi\), the point source has strength \(f(\xi)\).
+
+We therefore introduce the Green's function through
+\[
+\boxed{
+-g_{xx}(x,\xi)=\delta(x-\xi),
+}
+\]
+subject to
+\[
+g(0,\xi)=g(1,\xi)=0.
+\]
+
+Here differentiation is with respect to \(x\); \(\xi\) is a fixed source location.
+
+\begin{method}[Constructing the Green's Function]
+
+
+\\ \textbf{1. Solve away from the source.}
+
+For \(x\neq \xi\),
+\[
+-g_{xx}(x,\xi)=0.
+\]
+Hence
+\[
+g(x,\xi)=
+\begin{cases}
+Ax+B, & x<\xi,\\
+Cx+D, & x>\xi.
+\end{cases}
+\]
+
+\textbf{2. Apply the boundary conditions.}
+
+Using \(g(0,\xi)=g(1,\xi)=0\),
+\[
+g(x,\xi)=
+\begin{cases}
+Ax, & x<\xi,\\
+C(x-1), & x>\xi.
+\end{cases}
+\]
+
+\textbf{3. Apply the jump condition.}
+
+Integrating across \(x=\xi\),
+\[
+[-g_x]_{\xi^-}^{\xi^+}=1.
+\]
+Therefore,
+\[
+g_x(\xi^+,\xi)-g_x(\xi^-,\xi)=-1,
+\]
+so
+\[
+C-A=-1.
+\]
+
+\textbf{4. Impose continuity.}
+
+The Green's function must satisfy
+\[
+[g]_{\xi^-}^{\xi^+}=0.
+\]
+Thus
+\[
+A\xi=C(\xi-1).
+\]
+
+Solving these equations gives
+\[
+A=1-\xi,\qquad C=-\xi.
+\]
+\end{method}
+
+Therefore, the Green's function is
+\[
+\boxed{
+g(x,\xi)=
+\begin{cases}
+(1-\xi)x, & 0\leq x\leq \xi,\\
+(1-x)\xi, & \xi\leq x\leq 1.
+\end{cases}
+}
+\]
+
+\subsection{Recovering the Solution}
+
+For each fixed \(\xi\), \(g(x,\xi)\) describes the response to a unit point source at \(x=\xi\).
+
+To recover the response to an arbitrary forcing function, we sum the contributions of all point sources:
+\[
+\boxed{
+y(x)=\int_0^1g(x,\xi)f(\xi)\,d\xi.
+}
+\]
+
+Indeed,
+\[
+\begin{aligned}
+-y''(x)
+&=\int_0^1-g_{xx}(x,\xi)f(\xi)\,d\xi\\
+&=\int_0^1\delta(x-\xi)f(\xi)\,d\xi\\
+&=f(x).
+\end{aligned}
+\]
+
+Thus the integral representation satisfies the differential equation, while the boundary conditions follow from those of \(g\).
+
+\section{Green's Functions for General Linear BVPs}
+
+Consider an \(n\)th-order linear differential operator
+\[
+Ly=a_n(x)y^{(n)}+\cdots+a_1(x)y'+a_0(x)y,
+\]
+where the coefficients are sufficiently smooth and
+\[
+a_n(x)\neq 0,\qquad a<x<b.
+\]
+
+We consider the inhomogeneous BVP
+\[
+Ly=f(x),
+\]
+subject to \(n\) linear boundary conditions.
+
+For a second-order operator, these may take the general form
+\[
+\begin{aligned}
+BC_1[y]\equiv{}&
+\alpha_{11}y(a)+\alpha_{12}y'(a)\\
+&+\beta_{11}y(b)+\beta_{12}y'(b)=\gamma_1,\\
+BC_2[y]\equiv{}&
+\alpha_{21}y(a)+\alpha_{22}y'(a)\\
+&+\beta_{21}y(b)+\beta_{22}y'(b)=\gamma_2.
+\end{aligned}
+\]
+
+\subsection{General Green's Function}
+
+Assume that the corresponding homogeneous BVP has only the trivial solution.
+
+We first construct the Green's function by solving
+\[
+\boxed{
+\begin{aligned}
+Lg(x,\xi)&=\delta(x-\xi),\\
+BC_i[g]&=0,\qquad i=1,\ldots,n.
+\end{aligned}
+}
+\]
+
+Away from the source,
+\[
+Lg(x,\xi)=0
+\]
+on the two intervals
+\[
+a<x<\xi,\qquad \xi<x<b.
+\]
+
+The solutions on these intervals must be joined using appropriate continuity and jump conditions.
+
+\begin{proposition}[Jump Conditions]
+For the operator
+\[
+L=a_n(x)\frac{d^n}{dx^n}+\cdots+a_0(x),
+\]
+the Green's function satisfies
+\[
+\boxed{
+[g^{(j)}]_{\xi^-}^{\xi^+}=0,
+\qquad j=0,1,\ldots,n-2,
+}
+\]
+and
+\[
+\boxed{
+[g^{(n-1)}]_{\xi^-}^{\xi^+}
+=\frac{1}{a_n(\xi)}.
+}
+\]
+\end{proposition}
+
+\begin{remark}
+These conditions follow by integrating \(Lg=\delta(x-\xi)\) across the source. The lower derivatives remain continuous, while the \((n-1)\)st derivative has the jump required to produce the delta function.
+\end{remark}
+
+Once the Green's function has been determined, the solution is
+\[
+\boxed{
+y(x)=\int_a^b g(x,\xi)f(\xi)\,d\xi.
+}
+\]
+
+\section{Three-Dimensional Green's Functions}
+
+Consider the Poisson equation in an unbounded three-dimensional domain:
+\[
+-\nabla_{\mathbf{x}}^2G(\mathbf{x},\boldsymbol{\xi})
+=
+\delta^{(3)}(\mathbf{x}-\boldsymbol{\xi}),
+\]
+with
+\[
+G(\mathbf{x},\boldsymbol{\xi})\longrightarrow 0
+\qquad\text{as }|\mathbf{x}|\longrightarrow\infty.
+\]
+
+Here the Laplacian acts on \(\mathbf{x}\), while \(\boldsymbol{\xi}\) is the source location.
+
+The three-dimensional delta function satisfies
+\[
+\int_{\mathbb R^3}
+\delta^{(3)}(\mathbf{x}-\boldsymbol{\xi})
+f(\mathbf{x})\,dV
+=f(\boldsymbol{\xi}).
+\]
+
+\subsection{Derivation of the Fundamental Solution}
+
+By translation and rotational symmetry, the Green's function depends only on
+\[
+r=|\mathbf{x}-\boldsymbol{\xi}|.
+\]
+Write
+\[
+G(\mathbf{x},\boldsymbol{\xi})=\Phi(r).
+\]
+
+\begin{method}[Finding the Three-Dimensional Green's Function]
+
+\textbf{1. Solve away from the source.}
+
+For \(r>0\),
+\[
+\nabla^2G=0.
+\]
+
+The radial Laplacian in three dimensions gives
+\[
+\Phi''(r)+\frac{2}{r}\Phi'(r)=0.
+\]
+
+Multiplying by \(r^2\),
+\[
+\frac{d}{dr}\left(r^2\Phi'(r)\right)=0.
+\]
+
+Hence
+\[
+r^2\Phi'(r)=A,
+\]
+and integrating,
+\[
+\Phi(r)=-\frac{A}{r}+B.
+\]
+
+The decay condition at infinity requires \(B=0\). Therefore,
+\[
+G(\mathbf{x},\boldsymbol{\xi})=\frac{C}{r}.
+\]
+
+\textbf{2. Determine the constant.}
+
+Integrate the defining equation over a ball
+\(B_\varepsilon(\boldsymbol{\xi})\) centred at the source:
+\[
+\int_{B_\varepsilon}
+-\nabla^2G\,dV
+=
+\int_{B_\varepsilon}
+\delta^{(3)}(\mathbf{x}-\boldsymbol{\xi})\,dV
+=1.
+\]
+
+Applying the divergence theorem,
+\[
+-\int_{\partial B_\varepsilon}
+\frac{\partial G}{\partial n}\,dS=1.
+\]
+
+Since \(G=C/r\),
+\[
+\frac{\partial G}{\partial n}
+=-\frac{C}{\varepsilon^2}.
+\]
+
+The surface area of the sphere is \(4\pi\varepsilon^2\), so
+\[
+-\int_{\partial B_\varepsilon}
+\frac{\partial G}{\partial n}\,dS
+=
+\frac{C}{\varepsilon^2}
+4\pi\varepsilon^2
+=4\pi C.
+\]
+
+Thus
+\[
+4\pi C=1,
+\qquad C=\frac{1}{4\pi}.
+\]
+\end{method}
+
+Therefore, the fundamental solution is
+\[
+\boxed{
+G(\mathbf{x},\boldsymbol{\xi})
+=
+\frac{1}{4\pi|\mathbf{x}-\boldsymbol{\xi}|}.
+}
+\]
+
+\begin{remark}[Uniqueness]
+Any other solution satisfying the same equation and decay condition differs from \(G\) by a harmonic function that vanishes at infinity. By uniqueness for this problem, that difference is zero.
+\end{remark}
+
+\section{Summary}
+
+Eigenfunction expansions and Green's functions provide two complementary approaches to solving linear differential equations.
+
+\begin{itemize}
+    \item \textbf{Eigenfunction expansions:} decompose the solution into modes of the differential operator.
+    \item \textbf{Green's functions:} determine the response to a point source and integrate these responses to recover the solution for an arbitrary forcing.
+\end{itemize}
+
+The central representation is
+\[
+\boxed{
+y(x)=\int_a^b g(x,\xi)f(\xi)\,d\xi,
+}
+\]
+where
+\[
+Lg(x,\xi)=\delta(x-\xi)
+\]
+and \(g\) satisfies the homogeneous boundary conditions.

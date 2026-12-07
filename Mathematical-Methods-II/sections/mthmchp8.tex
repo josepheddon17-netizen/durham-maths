@@ -1,0 +1,580 @@
+\section{The Essential Setup}
+
+\begin{definition}[Partial Differential Equation]
+  Let \(\Omega \subseteq \mathbb{R}^n\) be open. A \emph{partial differential equation} (PDE) for an unknown function \(u : \Omega \to \mathbb{R}\) is a relation
+  \[
+    F\!\left(\mathbf{x},\, u,\, \partial_{i} u,\, \partial_{i}\partial_{j} u,\, \ldots\right) = 0,
+    \qquad \mathbf{x} \in \Omega,
+  \]
+  involving \(u\) and finitely many of its partial derivatives.
+\end{definition}
+
+\begin{definition}[Order]
+  The \emph{order} of a PDE is the order of the highest partial derivative appearing in it.
+\end{definition}
+
+\begin{definition}[Linear PDE]
+  A PDE is \emph{linear} if it may be written \(Lu = f\), where \(f\) is independent of \(u\) and \(L\) is a differential operator satisfying
+  \[
+    L(a u_1 + b u_2) = a\,L u_1 + b\,L u_2
+    \qquad \text{for all admissible } u_1, u_2 \text{ and all } a, b \in \mathbb{R}.
+  \]
+  Such an \(L\) is called a \emph{linear operator}. The equation is \emph{homogeneous} if \(f \equiv 0\).
+\end{definition}
+
+\begin{example}[The heat equation]
+  The heat (or diffusion) equation in two spatial dimensions is
+  \[
+    \frac{\partial u}{\partial t}
+      = D\!\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right),
+    \qquad D > 0,
+  \]
+  for \(u = u(x,y,t)\). It is second order, and linear: writing
+  \[
+    L = \frac{\partial}{\partial t}
+        - D\!\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right),
+  \]
+  the equation is \(Lu = 0\).
+\end{example}
+
+\begin{proposition}[Superposition]
+  Let \(L\) be a linear operator and suppose \(L u_1 = f_1\) and \(L u_2 = f_2\). Then for all \(a, b \in \mathbb{R}\),
+  \[
+    L(a u_1 + b u_2) = a f_1 + b f_2 .
+  \]
+  In particular, if \(f_1 = f_2 = 0\) then any linear combination of \(u_1\) and \(u_2\) solves the homogeneous equation \(Lu = 0\).
+\end{proposition}
+
+\begin{proof}
+  Immediate from the definition of linearity of \(L\).
+\end{proof}
+
+\begin{mistake}[Superposition requires linear boundary conditions too]
+  Superposition is a property of the \emph{operator}, and it is shared by every linear PDE; nothing in the proposition is special to the heat equation. However, a boundary-value problem consists of an equation \emph{and} boundary conditions, and the proposition says nothing about the latter.
+
+  If the boundary conditions are themselves linear and homogeneous, say \(Bu = 0\) for a linear operator \(B\), then \(B(a u_1 + b u_2) = aBu_1 + bBu_2 = 0\), so the linear combination satisfies the same boundary conditions. This is the fact that will later licence adding together infinitely many separated solutions to form an eigenfunction expansion. If the boundary conditions are inhomogeneous, a linear combination of solutions will in general \emph{not} satisfy them, and the argument fails.
+\end{mistake}
+
+\subsection{Boundary and Initial Conditions}
+
+\begin{definition}[Homogeneous Dirichlet and Neumann conditions]
+  Let \(\mathcal{D} \subseteq \mathbb{R}^n\) be a domain with boundary \(\partial \mathcal{D}\) and outward unit normal \(\mathbf{n}\). The \emph{homogeneous Dirichlet condition} is
+  \[
+    u(\mathbf{x}, t) = 0, \qquad \mathbf{x} \in \partial\mathcal{D},
+  \]
+  and the \emph{homogeneous Neumann condition} is
+  \[
+    \nabla u \cdot \mathbf{n} = 0, \qquad \mathbf{x} \in \partial\mathcal{D}.
+  \]
+\end{definition}
+
+\begin{example}[The rectangle]
+  On \(\mathcal{D} = [0, L_x] \times [0, L_y]\) the Dirichlet condition reads
+  \[
+    u(0, y, t) = u(L_x, y, t) = u(x, 0, t) = u(x, L_y, t) = 0,
+  \]
+  and the Neumann condition reads
+  \[
+    \frac{\partial u}{\partial x}(0, y, t) = \frac{\partial u}{\partial x}(L_x, y, t)
+    = \frac{\partial u}{\partial y}(x, 0, t) = \frac{\partial u}{\partial y}(x, L_y, t) = 0 .
+  \]
+\end{example}
+
+For a time-dependent problem we additionally prescribe initial data, for example \(u(\mathbf{x}, 0) = f(\mathbf{x})\).
+
+\begin{remark}
+  Both operators \(u \mapsto u|_{\partial\mathcal{D}}\) and \(u \mapsto (\nabla u \cdot \mathbf{n})|_{\partial\mathcal{D}}\) are linear, so both conditions above are of the form \(Bu = 0\) required by the preceding mistake box.
+\end{remark}
+
+\begin{remark}
+  The boundary conditions are not auxiliary data appended to an equation: they determine which eigenvalues and eigenfunctions occur, and hence the qualitative behaviour of the solution. Throughout what follows, the object of study is the pair (differential equation, boundary conditions).
+\end{remark}
+
+\section{Separation of Variables: From PDE to Eigenvalue Problems}
+
+Throughout this section we consider the model problem
+\begin{equation}
+  \frac{\partial u}{\partial t}
+    = D\!\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)
+  \quad \text{on } [0,L_x] \times [0,L_y],
+  \label{eq:heat-rect}
+\end{equation}
+subject to homogeneous Neumann conditions on all four sides.
+
+\begin{definition}[Separation ansatz]
+  A \emph{separated solution} of a PDE in the variables \(x, y, t\) is a nonzero solution of the product form
+  \[
+    u(x,y,t) = X(x)\,Y(y)\,T(t).
+  \]
+\end{definition}
+
+\subsection{Step 1: Separation}
+
+\begin{lemma}[Reduction to ordinary differential equations]
+  Let \(u = XYT\) be a separated solution of \eqref{eq:heat-rect} with \(X, Y, T\) nowhere zero. Then there exist constants \(\lambda_x, \lambda_y\) such that
+  \[
+    X'' + \lambda_x X = 0, \qquad
+    Y'' + \lambda_y Y = 0, \qquad
+    T' + D(\lambda_x + \lambda_y) T = 0 .
+  \]
+  Moreover the Neumann boundary conditions become
+  \[
+    X'(0) = X'(L_x) = 0, \qquad Y'(0) = Y'(L_y) = 0 .
+  \]
+\end{lemma}
+
+\begin{proof}
+  Substituting \(u = XYT\) into \eqref{eq:heat-rect} gives
+  \[
+    XYT' = D\left(X''YT + XY''T\right),
+  \]
+  and dividing by \(DXYT\) gives
+  \[
+    \frac{T'}{DT} = \frac{X''}{X} + \frac{Y''}{Y}.
+  \]
+  The left-hand side is a function of \(t\) alone, and the two terms on the right are functions of \(x\) alone and \(y\) alone respectively. Differentiating the identity with respect to \(x\) gives \((X''/X)' = 0\), so \(X''/X\) is constant; say \(X''/X = -\lambda_x\). Similarly \(Y''/Y = -\lambda_y\) is constant, and hence \(T'/(DT) = -(\lambda_x + \lambda_y)\). Rearranging gives the three equations.
+
+  For the boundary conditions, \(u_x(0,y,t) = X'(0)Y(y)T(t) = 0\) for all \(y, t\); since \(YT \not\equiv 0\) we obtain \(X'(0) = 0\), and the remaining three conditions follow in the same way.
+\end{proof}
+
+\begin{mistake}[The spatial problems are eigenvalue problems, not merely ODEs]
+  It is tempting to record the conclusion of the lemma as ``the PDE has become three ODEs''. This understates the situation. The spatial equations come equipped with boundary conditions,
+  \[
+    X'' + \lambda_x X = 0, \qquad X'(0) = X'(L_x) = 0,
+  \]
+  and \(\lambda_x\) is \emph{unknown}. For most values of \(\lambda_x\) the only solution is \(X \equiv 0\); nontrivial solutions exist only for distinguished values. Writing \(L = \mathrm{d}^2/\mathrm{d}x^2\), the problem is
+  \[
+    L X = -\lambda_x X,
+  \]
+  structurally identical to the matrix eigenvalue problem \(A\vec{x} = \lambda \vec{x}\). The sign convention is chosen so that, as we shall verify, the admissible \(\lambda_x\) are nonnegative.
+\end{mistake}
+
+\begin{definition}[Eigenvalue, eigenfunction]
+  Given a linear operator \(L\) and homogeneous boundary conditions \(Bu = 0\), a scalar \(\lambda\) is an \emph{eigenvalue} if the problem \(L\phi = -\lambda \phi\), \(B\phi = 0\), admits a solution \(\phi \not\equiv 0\). Such a \(\phi\) is an \emph{eigenfunction} belonging to \(\lambda\).
+\end{definition}
+
+\subsection{Step 2: The Boundary Conditions Select the Spatial Modes}
+
+\begin{lemma}[Neumann eigenvalue problem on an interval]
+  The problem
+  \[
+    X'' + \lambda X = 0 \quad \text{on } [0, L], \qquad X'(0) = X'(L) = 0,
+  \]
+  has eigenvalues and eigenfunctions
+  \[
+    \lambda_m = \left(\frac{m\pi}{L}\right)^{2},
+    \qquad
+    X_m(x) = \cos\!\left(\frac{m\pi x}{L}\right),
+    \qquad m = 0, 1, 2, \ldots,
+  \]
+  and no others. Each eigenvalue is simple.
+\end{lemma}
+
+\begin{proof}
+  Seeking solutions \(X = \mathrm{e}^{rx}\) gives the characteristic equation \(r^2 + \lambda = 0\). We treat the three possible cases in turn.
+
+  \emph{Case \(\lambda < 0\).} Write \(\lambda = -\mu^2\) with \(\mu > 0\). The characteristic equation \(r^2 - \mu^2 = 0\) has real roots \(r = \pm\mu\), so
+  \[
+    X(x) = A\mathrm{e}^{\mu x} + B\mathrm{e}^{-\mu x},
+    \qquad
+    X'(x) = \mu\left(A\mathrm{e}^{\mu x} - B\mathrm{e}^{-\mu x}\right).
+  \]
+  The conditions \(X'(0) = X'(L) = 0\) give the linear system \(A - B = 0\) and \(A\mathrm{e}^{\mu L} - B\mathrm{e}^{-\mu L} = 0\), whose determinant is \(\mathrm{e}^{-\mu L} - \mathrm{e}^{\mu L} \neq 0\) for \(\mu > 0\). Hence \(A = B = 0\) and there are no eigenvalues with \(\lambda < 0\).
+
+  \emph{Case \(\lambda = 0\).} The characteristic equation has the repeated root \(r = 0\), so \(X(x) = A + Bx\) and \(X'(x) = B\). The boundary conditions give \(B = 0\), leaving the nontrivial constant solution \(X = A \neq 0\). Thus \(\lambda = 0\) is an eigenvalue with eigenfunction \(X_0 \equiv 1 = \cos(0)\).
+
+  \emph{Case \(\lambda > 0\).} The roots are \(r = \pm i\sqrt{\lambda}\), so
+  \[
+    X(x) = A\cos\!\left(\sqrt{\lambda}\,x\right) + B\sin\!\left(\sqrt{\lambda}\,x\right).
+  \]
+  Then \(X'(0) = B\sqrt{\lambda} = 0\) forces \(B = 0\), and
+  \[
+    X'(L) = -A\sqrt{\lambda}\,\sin\!\left(\sqrt{\lambda}\,L\right) = 0 .
+  \]
+  A nontrivial solution requires \(A \neq 0\), hence \(\sin(\sqrt{\lambda}L) = 0\), that is \(\sqrt{\lambda}L = m\pi\) for some \(m \in \mathbb{N}\). This gives \(\lambda = (m\pi/L)^2\) with eigenfunction \(\cos(m\pi x / L)\).
+
+  Combining the admissible cases and absorbing \(\lambda = 0\) as the index \(m = 0\) gives the stated family. In each case the eigenspace was found to be spanned by a single function, so every eigenvalue is simple.
+\end{proof}
+
+\begin{theorem}[Spatial modes on the rectangle, Neumann conditions]
+  The eigenvalue problem
+  \[
+    -\nabla^2 \Phi = \lambda \Phi \quad \text{on } [0,L_x]\times[0,L_y],
+    \qquad \nabla\Phi \cdot \mathbf{n} = 0 \ \text{ on the boundary},
+  \]
+  admits the separable eigenfunctions
+  \[
+    \Phi_{mn}(x,y) = \cos\!\left(\frac{m\pi x}{L_x}\right)\cos\!\left(\frac{n\pi y}{L_y}\right),
+    \qquad
+    \lambda_{mn} = \left(\frac{m\pi}{L_x}\right)^{2} + \left(\frac{n\pi}{L_y}\right)^{2},
+  \]
+  for \(m, n = 0, 1, 2, \ldots\).
+\end{theorem}
+
+\begin{proof}
+  Apply the preceding lemma to the \(X\) problem on \([0,L_x]\) and to the identical \(Y\) problem on \([0,L_y]\), and set \(\Phi_{mn} = X_m Y_n\), \(\lambda_{mn} = \lambda_{x,m} + \lambda_{y,n}\). Direct substitution confirms \(-\nabla^2 \Phi_{mn} = \lambda_{mn}\Phi_{mn}\).
+\end{proof}
+
+\subsection{Step 3: The Equation Determines the Modal Evolution}
+
+\begin{theorem}[Modal solution of the heat equation]
+  Let \(\{\Phi_{mn}\}\) and \(\{\lambda_{mn}\}\) be as above, and suppose the initial datum \(f\) admits a convergent expansion in \(\{\Phi_{mn}\}\). Then the solution of \eqref{eq:heat-rect} with homogeneous Neumann conditions and \(u(x,y,0) = f(x,y)\) is
+  \begin{equation}
+    u(x,y,t) = \sum_{m=0}^{\infty}\sum_{n=0}^{\infty}
+      a_{mn}\,\mathrm{e}^{-D\lambda_{mn}t}\,\Phi_{mn}(x,y),
+    \qquad
+    a_{mn} = \frac{\langle f, \Phi_{mn}\rangle}{\langle \Phi_{mn}, \Phi_{mn}\rangle}.
+    \label{eq:modal-heat}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  For each pair \((m,n)\) the temporal equation of the reduction lemma reads \(T_{mn}' + D\lambda_{mn}T_{mn} = 0\), with solution \(T_{mn}(t) = a_{mn}\mathrm{e}^{-D\lambda_{mn}t}\). Hence each \(\mathrm{e}^{-D\lambda_{mn}t}\Phi_{mn}\) solves the equation and the homogeneous boundary conditions. By superposition, and the linearity of the boundary conditions, so does any finite linear combination; passing to the limit of the convergent series gives a solution of the stated form.
+
+  Setting \(t = 0\) in \eqref{eq:modal-heat} requires
+  \[
+    f(x,y) = \sum_{m=0}^{\infty}\sum_{n=0}^{\infty} a_{mn}\Phi_{mn}(x,y),
+  \]
+  which is an expansion of the type considered in Chapter 1. Taking the inner product with \(\Phi_{pq}\) and invoking orthogonality of the eigenfunctions annihilates every term except \((m,n) = (p,q)\), giving the stated coefficient formula.
+\end{proof}
+
+\begin{remark}[The division of labour]
+  The equation and the boundary conditions determine \emph{which modes are admissible} and \emph{how each one evolves}; the initial condition determines \emph{how much of each mode is present}. This separation of roles is the organising principle of the whole method.
+\end{remark}
+
+\section{Same Spatial Eigenproblem, Different Temporal Evolution}
+
+The spatial eigenvalue problem and the temporal equation play structurally different roles, and it is instructive to vary the latter while holding the former fixed.
+
+\begin{proposition}[Decay for the heat equation]
+  For the heat equation the modal amplitudes satisfy \(T_{mn}' + D\lambda_{mn}T_{mn} = 0\), hence
+  \[
+    T_{mn}(t) = a_{mn}\mathrm{e}^{-D\lambda_{mn}t}.
+  \]
+  Consequently \(|T_{mn}|\) is strictly decreasing whenever \(\lambda_{mn} > 0\), with larger \(\lambda_{mn}\) giving faster decay, and \(T_{00}\) is constant.
+\end{proposition}
+
+\begin{remark}
+  Since \(\lambda_{mn}\) increases with \(m\) and \(n\), the heat equation damps small-scale structure preferentially while preserving the mean; this is the analytic content of the name \emph{diffusion equation}.
+\end{remark}
+
+\begin{proposition}[Oscillation for the wave equation]
+  Consider
+  \begin{equation}
+    \frac{\partial^2 u}{\partial t^2}
+      = c^2\!\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)
+    \label{eq:wave-rect}
+  \end{equation}
+  on the same rectangle with the same homogeneous Neumann conditions. The admissible spatial modes \(\Phi_{mn}\) and eigenvalues \(\lambda_{mn}\) are unchanged, while the temporal equation becomes
+  \[
+    T_{mn}'' + c^2\lambda_{mn}T_{mn} = 0,
+  \]
+  so that for \(\lambda_{mn} > 0\),
+  \[
+    T_{mn}(t) = A_{mn}\cos\!\left(c\sqrt{\lambda_{mn}}\,t\right)
+              + B_{mn}\sin\!\left(c\sqrt{\lambda_{mn}}\,t\right).
+  \]
+\end{proposition}
+
+\begin{proof}
+  Substituting \(u = XYT\) into \eqref{eq:wave-rect} and dividing by \(c^2XYT\) gives
+  \[
+    \frac{T''}{c^2 T} = \frac{X''}{X} + \frac{Y''}{Y},
+  \]
+  so the argument of the reduction lemma applies verbatim to the spatial factors; only the left-hand side, and hence the temporal equation, differs. The stated \(T_{mn}\) is the general solution of the resulting harmonic oscillator equation.
+\end{proof}
+
+\begin{remark}
+  Equation \eqref{eq:wave-rect} is second order in \(t\), so a well-posed problem requires two initial conditions, for instance \(u(x,y,0)\) and \(u_t(x,y,0)\). Projecting both onto \(\{\Phi_{mn}\}\) determines \(A_{mn}\) and \(B_{mn}\).
+\end{remark}
+
+INSERT IMAGES HERE
+
+\begin{remark}
+  The heat equation is the prototypical parabolic PDE and the wave equation the prototypical hyperbolic PDE. The two propositions above already distinguish them: parabolic evolution contracts the amplitude of every nonconstant mode and therefore smooths the data, whereas hyperbolic evolution preserves modal amplitude and therefore sustains the initial complexity.
+\end{remark}
+
+\subsection{Modes Can Also Grow}
+
+\begin{proposition}[Trichotomy for a first-order modal equation]
+  Suppose that after expansion in spatial eigenmodes a modal amplitude satisfies
+  \[
+    T_{mn}' = \sigma_{mn}T_{mn}, \qquad \sigma_{mn} \in \mathbb{R},
+  \]
+  so that \(T_{mn}(t) = T_{mn}(0)\mathrm{e}^{\sigma_{mn}t}\). Then
+  \[
+    \sigma_{mn} < 0 \implies \text{decay}, \qquad
+    \sigma_{mn} = 0 \implies \text{neutrality}, \qquad
+    \sigma_{mn} > 0 \implies \text{growth}.
+  \]
+\end{proposition}
+
+\begin{remark}
+  The heat equation is the case \(\sigma_{mn} = -D\lambda_{mn} \leq 0\). Many linear or linearised systems of interest produce \(\sigma_{mn} > 0\) for a band of modes, and the mode of largest \(\sigma_{mn}\) then dominates the early-time behaviour. This observation is the basis of linear stability analysis.
+\end{remark}
+
+\section{Geometry Changes the Spatial Eigenvalue Problem}
+
+Trigonometric eigenfunctions are not intrinsic to linear PDEs; they arise from a particular combination of operator, domain and boundary conditions. Changing the domain changes the eigenfunctions.
+
+\subsection{The Heat Equation on a Disc}
+
+\begin{theorem}[Fourier--Bessel modes on a disc]
+  Consider
+  \[
+    \frac{\partial u}{\partial t} = D\nabla^2 u,
+    \qquad (r,\theta) \in [0, L_r] \times (0, 2\pi],
+  \]
+  subject to the homogeneous Dirichlet condition \(u(L_r, \theta, t) = 0\), periodicity \(u(r,\theta,t) = u(r,\theta+2\pi,t)\), and boundedness at the origin. Let \(j_{n,k}\) denote the \(k\)th positive zero of the Bessel function \(J_n\) of the first kind. Then the admissible eigenvalues are
+  \[
+    \lambda_{n,k} = \left(\frac{j_{n,k}}{L_r}\right)^{2},
+    \qquad n = 0,1,2,\ldots, \quad k = 1,2,3,\ldots,
+  \]
+  with eigenfunctions
+  \[
+    \Phi^{(c)}_{n,k}(r,\theta) = J_n\!\left(\frac{j_{n,k}r}{L_r}\right)\cos(n\theta),
+    \qquad
+    \Phi^{(s)}_{n,k}(r,\theta) = J_n\!\left(\frac{j_{n,k}r}{L_r}\right)\sin(n\theta).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Seek \(u = R(r)P(\theta)T(t)\). Separating time from space gives
+  \[
+    \frac{T'}{DT} = -\lambda, \qquad \nabla^2(RP) + \lambda RP = 0 .
+  \]
+  In polar coordinates
+  \[
+    \nabla^2 y = \frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial y}{\partial r}\right)
+               + \frac{1}{r^2}\frac{\partial^2 y}{\partial \theta^2},
+  \]
+  so substituting \(y = RP\) and multiplying by \(r^2/(RP)\) gives
+  \[
+    \frac{r}{R}\frac{\mathrm{d}}{\mathrm{d}r}\!\left(r\frac{\mathrm{d}R}{\mathrm{d}r}\right) + \lambda r^2
+    = -\frac{P''}{P}.
+  \]
+  The two sides depend on independent variables, so each equals a constant \(\lambda_\theta\).
+
+  The angular problem is \(P'' + \lambda_\theta P = 0\) with \(P(\theta) = P(\theta + 2\pi)\). Solutions of period \(2\pi\) exist precisely when \(\lambda_\theta = n^2\) for \(n = 0,1,2,\ldots\), in which case
+  \[
+    P_n(\theta) = A\cos(n\theta) + B\sin(n\theta).
+  \]
+
+  With \(\lambda_\theta = n^2\) the radial equation becomes
+  \[
+    r^2 R'' + rR' + \left(\lambda r^2 - n^2\right)R = 0,
+  \]
+  which is Bessel's equation of order \(n\) in the variable \(\sqrt{\lambda}\,r\). Its solutions are spanned by \(J_n(\sqrt{\lambda}r)\) and \(Y_n(\sqrt{\lambda}r)\); the latter is unbounded as \(r \to 0^+\) and is excluded by the boundedness requirement at the origin, leaving \(R(r) = J_n(\sqrt{\lambda}r)\) up to scalar multiples.
+
+  The outer Dirichlet condition requires \(R(L_r) = 0\), that is \(J_n(\sqrt{\lambda}L_r) = 0\), so \(\sqrt{\lambda}L_r\) must be a positive zero of \(J_n\). Writing \(\sqrt{\lambda}L_r = j_{n,k}\) gives the stated eigenvalues and eigenfunctions.
+\end{proof}
+
+\begin{lemma}[Orthogonality with the polar weight]
+  For fixed \(n\) and \(k \neq \ell\),
+  \[
+    \int_0^{L_r} J_n\!\left(\frac{j_{n,k}r}{L_r}\right) J_n\!\left(\frac{j_{n,\ell}r}{L_r}\right) r \,\mathrm{d}r = 0 .
+  \]
+\end{lemma}
+
+\begin{remark}
+  The weight \(r\) is not a convention but the Jacobian: the polar area element is \(r\,\mathrm{d}r\,\mathrm{d}\theta\), so the natural inner product on the disc is \(\langle f, g\rangle = \iint f g \, r\,\mathrm{d}r\,\mathrm{d}\theta\). This is the first appearance of the weight function \(r(x)\) that will occur in the general theory.
+\end{remark}
+
+\subsection{The Full Modal Solution}
+
+\begin{theorem}
+  Under the hypotheses of the preceding theorem, with initial datum \(u(r,\theta,0) = f(r,\theta)\),
+  \[
+    u(r,\theta,t) = \sum_{n=0}^{\infty}\sum_{k=1}^{\infty}
+      \mathrm{e}^{-D\lambda_{n,k}t} J_n\!\left(\frac{j_{n,k}r}{L_r}\right)
+      \left[A_{n,k}\cos(n\theta) + B_{n,k}\sin(n\theta)\right],
+  \]
+  where the coefficients are obtained by projection in the weighted inner product,
+  \[
+    A_{n,k} = \frac{\big\langle f, \Phi^{(c)}_{n,k}\big\rangle}{\big\langle \Phi^{(c)}_{n,k}, \Phi^{(c)}_{n,k}\big\rangle}
+    = \frac{\displaystyle\int_0^{2\pi}\!\!\int_0^{L_r} f\, J_n\!\left(\frac{j_{n,k}r}{L_r}\right)\cos(n\theta)\, r\,\mathrm{d}r\,\mathrm{d}\theta}
+           {\displaystyle\int_0^{2\pi}\!\!\int_0^{L_r} J_n^2\!\left(\frac{j_{n,k}r}{L_r}\right)\cos^2(n\theta)\, r\,\mathrm{d}r\,\mathrm{d}\theta},
+  \]
+  and analogously for \(B_{n,k}\).
+\end{theorem}
+
+\begin{proof}
+  As in the rectangular case, the temporal equation \(T_{n,k}' + D\lambda_{n,k}T_{n,k} = 0\) gives \(T_{n,k}(t) = C_{n,k}\mathrm{e}^{-D\lambda_{n,k}t}\); superposition over the admissible modes yields the series, and projection of the initial datum against each eigenfunction, using the orthogonality lemma, yields the coefficients.
+\end{proof}
+
+\begin{remark}
+  Comparing the rectangle with the disc, the method is unchanged and only the eigenpairs differ: sine and cosine modes in the first case, Fourier--Bessel modes in the second. Schematically,
+  \[
+    \text{operator} \;+\; \text{domain geometry} \;+\; \text{boundary conditions}
+    \;\longrightarrow\; \text{eigenvalues and eigenfunctions}.
+  \]
+\end{remark}
+
+\section{Eigenvalue Problems Are More Fundamental Than Separation of Variables}
+
+Separation of variables is a device for \emph{finding} eigenfunctions; it is not the content of the method. The substantive idea is that once a suitable family of eigenfunctions of an operator and its boundary conditions is in hand, Chapter 1 permits its use as a basis. We now exhibit a problem for which the first step fails but the second does not.
+
+\subsection{Failure of the Separation Ansatz Under Forcing}
+
+\begin{proposition}
+  Consider the forced Poisson problem
+  \begin{equation}
+    -\nabla^2 u = f(x,y), \qquad 0 < x < \pi, \quad 0 < y < \pi,
+    \qquad u = 0 \ \text{ on the boundary}.
+    \label{eq:poisson}
+  \end{equation}
+  If \(u = X(x)Y(y)\) solves \eqref{eq:poisson} with \(X, Y\) nowhere zero, then \(f/(XY)\) is of the form \(F(x) + G(y)\). Consequently, for a general forcing \(f\) no single separated function solves \eqref{eq:poisson}.
+\end{proposition}
+
+\begin{proof}
+  Substituting \(u = XY\) into \eqref{eq:poisson} gives
+  \[
+    -X''(x)Y(y) - X(x)Y''(y) = f(x,y),
+  \]
+  and dividing by \(X(x)Y(y)\) gives
+  \[
+    -\frac{X''(x)}{X(x)} - \frac{Y''(y)}{Y(y)} = \frac{f(x,y)}{X(x)Y(y)}.
+  \]
+  The left-hand side is by construction a sum \(F(x) + G(y)\), which establishes the claim. A function of this form satisfies \(\partial_x\partial_y\big(f/(XY)\big) = 0\), a constraint which a general \(f\) has no reason to meet.
+\end{proof}
+
+\subsection{Eigenfunction Expansion as the Remedy}
+
+\begin{method}[Diagonalising a linear operator]
+  Chapter 1 established that a function may be represented in a complete orthogonal basis,
+  \[
+    f = \sum_n f_n \phi_n .
+  \]
+  We now take the next step and solve equations \emph{between} functions,
+  \[
+    Lu = f .
+  \]
+  Choose the basis to consist of eigenfunctions of \(L\), so that \(L\phi_n = \lambda_n \phi_n\). Writing \(u = \sum_n a_n \phi_n\) and applying \(L\) termwise gives
+  \[
+    Lu = \sum_n \lambda_n a_n \phi_n .
+  \]
+  Comparing with \(f = \sum_n f_n \phi_n\) and using the independence of the \(\phi_n\) yields
+  \[
+    \lambda_n a_n = f_n \qquad \text{for every } n.
+  \]
+  The differential equation between functions has become a decoupled family of scalar equations between modal coefficients. This is the principal reason eigenvalue problems are useful, and the step beyond mere representation of functions.
+\end{method}
+
+\begin{theorem}[Modal solution of the forced Poisson problem]
+  Let \(\phi_{mn}(x,y) = \sin(mx)\sin(ny)\) and \(\lambda_{mn} = m^2 + n^2\) for \(m, n \geq 1\), and expand the forcing as \(f = \sum_{m,n} f_{mn}\phi_{mn}\). Then \eqref{eq:poisson} has the solution
+  \[
+    u(x,y) = \sum_{m=1}^{\infty}\sum_{n=1}^{\infty} a_{mn}\phi_{mn}(x,y),
+    \qquad
+    a_{mn} = \frac{f_{mn}}{\lambda_{mn}} = \frac{f_{mn}}{m^2 + n^2}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  The homogeneous problem associated with \eqref{eq:poisson} is the eigenvalue problem
+  \[
+    -\nabla^2 \phi = \lambda \phi, \qquad \phi = 0 \ \text{ on the boundary},
+  \]
+  and separation of variables, together with the Dirichlet analogue of the interval lemma, yields the eigenpairs \((\lambda_{mn}, \phi_{mn})\) above; note that the basis itself is separable even though the solution of the forced problem is not.
+
+  Seek \(u = \sum_{m,n}a_{mn}\phi_{mn}\). Since \(-\nabla^2\phi_{mn} = \lambda_{mn}\phi_{mn}\),
+  \[
+    -\nabla^2 u
+      = -\nabla^2\!\left(\sum_{m,n}a_{mn}\phi_{mn}\right)
+      = \sum_{m,n}a_{mn}\left(-\nabla^2\phi_{mn}\right)
+      = \sum_{m,n}\lambda_{mn}a_{mn}\phi_{mn}.
+  \]
+  Equating this with \(f = \sum_{m,n}f_{mn}\phi_{mn}\) and using the linear independence of the \(\phi_{mn}\) gives \(\lambda_{mn}a_{mn} = f_{mn}\) for every \((m,n)\). Since \(\lambda_{mn} = m^2+n^2 > 0\), this may be solved for \(a_{mn}\). Each \(\phi_{mn}\) vanishes on the boundary, so the boundary condition is satisfied termwise.
+\end{proof}
+
+\begin{remark}
+  Note the role of the hypothesis \(\lambda_{mn} \neq 0\). Had the operator possessed a zero eigenvalue, the corresponding equation would read \(0 \cdot a_{mn} = f_{mn}\), which is solvable only if \(f_{mn} = 0\) and then does not determine \(a_{mn}\). This is the first indication of the solvability conditions that the general theory must address.
+\end{remark}
+
+\section{Nonlinear PDEs}
+
+\begin{remark}[Loss of superposition]
+  If \(N\) is a nonlinear operator then \(N(au_1 + bu_2) \neq aNu_1 + bNu_2\) in general, so no analogue of the superposition proposition is available and the linear theory does not transfer. The modal \emph{language}, however, remains available.
+\end{remark}
+
+\begin{example}[Reaction--diffusion]
+  A standard nonlinear extension of the heat equation is
+  \[
+    \frac{\partial u}{\partial t} = D\nabla^2 u + f(u),
+  \]
+  with \(f\) nonlinear, or more commonly a coupled system
+  \[
+    \begin{aligned}
+      \frac{\partial u_1}{\partial t} &= D_1 \nabla^2 u_1 + f_1(u_1, u_2), \\
+      \frac{\partial u_2}{\partial t} &= D_2 \nabla^2 u_2 + f_2(u_1, u_2).
+    \end{aligned}
+  \]
+\end{example}
+
+\begin{proposition}[Modal coupling]
+  Let \(\{\phi_n\}\) be eigenfunctions of the linear spatial operator on the given geometry with the given boundary conditions, and write
+  \[
+    u(\mathbf{x},t) = \sum_n a_n(t)\phi_n(\mathbf{x}).
+  \]
+  Then the diffusive term contributes \(-D\lambda_n a_n\) to the equation for \(a_n'\), while the nonlinear term contributes \(\langle f(u), \phi_n\rangle / \langle \phi_n, \phi_n\rangle\), which depends in general on \emph{all} the amplitudes. The result is a coupled system for \(\{a_n(t)\}\) rather than one independent ODE per coefficient.
+\end{proposition}
+
+\begin{remark}
+  The expansion remains useful despite the coupling: it converts a problem about spatial fields into a problem about the interaction of pattern amplitudes. Linear eigenvalue analysis identifies which modes grow initially, in the sense of the trichotomy proposition, while the nonlinear terms govern how those modes interact and saturate.
+\end{remark}
+
+\begin{remark}
+  In practice one uses eigenfunctions of the dominant linear spatial operator: Fourier modes on periodic or rectangular geometries, Bessel modes on a disc. Other spectral bases, such as Chebyshev polynomials on a finite interval, are also widely used, since they represent smooth functions with few coefficients.
+\end{remark}
+
+\section{Why This Leads to Eigenvalue and Boundary-Value Problems}
+
+\begin{definition}[General eigenvalue boundary-value problem]
+  Let \(L\) be a linear differential operator on an interval, \(r\) a positive weight function, and let homogeneous boundary conditions be prescribed. The \emph{eigenvalue boundary-value problem} is
+  \[
+    Ly = \lambda\, r(x)\, y,
+  \]
+  subject to those boundary conditions. Its \emph{eigenvalues} are the \(\lambda\) for which a nontrivial solution exists, and the corresponding solutions are its \emph{eigenfunctions}.
+\end{definition}
+
+\begin{remark}
+  The sign placed in front of \(\lambda\) is conventional. What is intrinsic is that nontrivial solutions occur only for distinguished \(\lambda\), and that the associated eigenfunctions supply the modes in terms of which more general problems are analysed. The weight \(r\) is forced upon us by the geometry, as the disc calculation showed.
+\end{remark}
+
+\begin{remark}
+  The second object of study is the inhomogeneous problem
+  \[
+    Lu = f,
+  \]
+  again with boundary conditions. Determining when such a problem is solvable, and how to represent its solution in eigenfunctions, requires the general theory developed next.
+\end{remark}
+
+\begin{mistake}[Summary for Chapter]
+  The principal ideas of this chapter are the following.
+  \begin{itemize}
+    \item[--] A PDE is to be studied together with its domain, its boundary conditions and, for time-dependent problems, its initial conditions. These are constituents of the mathematical object, not appendages to it.
+    \item[--] Separation of variables reduces a PDE to ordinary differential equations. Crucially, the spatial equations carry boundary conditions and an undetermined constant, and are therefore \emph{eigenvalue} boundary-value problems.
+    \item[--] The admissible spatial modes are determined by the combination
+      \[
+        \text{operator} + \text{domain geometry} + \text{boundary conditions}
+        \longrightarrow \text{eigenvalues and eigenfunctions}.
+      \]
+      On a rectangle these may be sine and cosine modes; on a disc they involve Bessel functions.
+    \item[--] Once the spatial modes are known, the equation determines the evolution of each modal amplitude. Distinct PDEs may share spatial eigenfunctions while exhibiting entirely different modal dynamics: amplitudes may decay, oscillate or grow.
+    \item[--] The results of Chapter 1 then apply. When the eigenfunctions form a complete orthogonal basis, an initial condition or forcing may be expanded as \(f = \sum_n f_n \phi_n\), and the operator acts diagonally on that basis because \(L\phi_n = \lambda_n \phi_n\).
+    \item[--] This permits more than the representation of functions: it permits the solution of equations between functions. If \(u = \sum_n a_n\phi_n\) and \(f = \sum_n f_n \phi_n\), then in the simplest case
+      \[
+        Lu = f \quad \Longrightarrow \quad \lambda_n a_n = f_n .
+      \]
+    \item[--] Separation of variables is therefore a means of finding eigenfunctions and not the general theory. Forcing terms, awkward domains or awkward boundary conditions may obstruct a single product solution \(X(x)Y(y)\) while leaving an eigenfunction expansion perfectly serviceable.
+  \end{itemize}
+
+  The progression across Chapters 1 and 2 is thus: represent functions by modes; find modes adapted to an operator and its boundary conditions; use those modes to solve equations involving the operator.
+
+  This leaves the general questions behind the method. Given problems of the form
+  \[
+    L\phi = \lambda r(x)\phi
+    \qquad\text{and}\qquad
+    Lu = f,
+  \]
+  when do eigenfunctions exist? When are they orthogonal and complete? How are expansion coefficients computed in general? How do the boundary conditions enter? When is the inhomogeneous problem solvable? And what fails when \(L\) lacks the symmetry property we shall call self-adjointness?
+\end{mistake}

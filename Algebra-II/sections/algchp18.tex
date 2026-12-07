@@ -1,0 +1,195 @@
+\section{Definition and Examples}
+
+\begin{definition}[Action]
+If \(G\) is a group and \(X\) a set, an action of \(G\) on \(X\) is a map
+
+\[
+G \times X \longrightarrow X, \quad(g, x) \longmapsto g * x,
+\]
+
+such that for all \(g, h \in G, x \in X\) :
+\begin{itemize}
+\item[i)] \(g *(h * x)=(g h) * x\),
+\item[ii)] \(e * x=x\).
+\end{itemize}
+
+We usually write \(g * x\) simply as \(g x\).
+\end{definition}
+
+\begin{example}[\(\Z\) acting on \(\R\)] \emph{}
+  
+\begin{itemize}\item[(a)] \(\mathbb{Z}\) acts on \(\mathbb{R}\) by translation: for \(n \in \mathbb{Z}, x \in \mathbb{R}\), we can define \(n * x=n+x\). We check that this is an action:
+\begin{itemize}
+\item[i)] \(m *(n * x)=m+n+x=(m+n) * x\),
+\item[ii)] \(0 * x=0+x=x\).
+\end{itemize}
+\item[(b)] \(\mathbb{Z}\) can also act on \(\mathbb{R}\) in another way: \(n * x=(-1)^n x\). We check that this is an action:
+\begin{itemize}
+\item[i)] \(m *(n * x)=m *(-1)^n x=(-1)^m(-1)^n * x=(-1)^{m+n} x=(m+n) * x\),
+\item[ii)] \(0 * x=(-1)^0 x=x\).
+\end{itemize}
+\item[(c)] The above action is a particular case of the following more general action of \(\mathbb{Z}\) on \(\mathbb{R}\) : given \(a \in \mathbb{R}, a \neq 0\), define \(n * x=a^n x\). This is also an action indeed:
+\begin{itemize}
+\item[i)] \(m *(n * x)=m * a^n x=a^m a^n * x=a^{m+n} x=(m+n) * x\),
+\item[ii)] \(0 * x=(a)^0 x=x\).
+\end{itemize}
+\end{itemize}
+\end{example}
+
+\begin{example}[Distance preserving maps]
+Let \(G\) be a set of all maps from \(\mathbb{R}^2\) to \(\mathbb{R}^2\) preserving distances (e.g., rotations around a point, or reflections in a line, or translations by a vector).
+
+One can check that
+\begin{itemize}
+\item[(a)] All elements of \(G\) are bijections.
+\item[(b)] \(G\) is a group under composition of maps (with \(e\) being the identity map).
+\item[(c)] \(G\) acts on \(\mathbb{R}^2\) via \(g * x=g(x)\).
+\item[(d)] i) \(G\) acts on the set of lines in \(\mathbb{R}^2\);
+\begin{itemize}
+\item[ii)] \(G\) acts on the set of triangles in \(\mathbb{R}^2\);
+\item[iii)] \(G\) acts on the set of circles in \(\mathbb{R}^2 \ldots\)
+\end{itemize}
+\end{itemize}
+\end{example}
+
+\begin{lemma}
+Let \(X\) be a set and \(S_X\) be the set of all bijections \(X \rightarrow X\). Then \(S_X\) is a group. Furthermore, given a group \(G, G\) acts on \(X\) if and only if there is a homomorphism
+
+\[
+G \longrightarrow S_X .
+\]
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}   
+
+\begin{theorem}[Cayley Theorem]
+Every finite group is isomorphic to a subgroup of some symmetric group.
+\end{theorem}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+\begin{definition}[Induced Action]
+Let \(G\) act on \(X\), and let \(H \subseteq G\) be a subgroup. Then \(H\) also acts on \(X\) (via the rule defined for elements of \(G\) ). This action is called an induced action of \(H\) on \(X\).
+\end{definition}
+
+\section{Orbits and Stabilisers}
+
+\begin{definition}[Orbits and Stabilisers]
+Let \(G\) be a group acting on a set \(X\). For any \(x \in X\) we define
+
+\[
+\operatorname{Orb}(x)=\{g x \mid g \in G\},
+\]
+
+called the orbit of \(x\), and
+
+\[
+\operatorname{Stab}(x)=\{g \in G \mid g x=x\},
+\]
+
+called the stabiliser of \(x\) (in \(G\) ). \(\operatorname{Orb}(x)\) is often denoted by \(G(x)\) or simply \(G x\), while the \(\operatorname{Stab}(\mathrm{x})\) is also denoted \(G_x\).
+
+\end{definition}
+
+\begin{lemma}
+  \(\operatorname{Stab}(x)\) is a subgroup of \(G\).
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+\begin{proposition}
+Let \(G\) be a group acting on a set \(X\) and \(x, y \in X\). Then:
+\begin{itemize}
+\item[-] \(\operatorname{Orb}(x)\) is non-empty, that is, \(\operatorname{Orb}(x) \neq \varnothing\).
+\item[-] For any two orbits \(\operatorname{Orb}(x), \operatorname{Orb}(y)\), we have either \(\operatorname{Orb}(x) \cap \operatorname{Orb}(y)=\varnothing\) or \(\operatorname{Orb}(x)=\operatorname{Orb}(y)\).
+\item[-] \(X\) is a disjoint union of the orbits.
+\end{itemize}
+\end{proposition}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+\section{Cosets and Conugacy Classes as Orbits}
+
+\begin{remark}[Groups acting on themselves]
+
+  A group can act on itself in two ways:
+
+  \begin{itemize}
+    \item \textbf{Action by left multiplication}. Any group \(G\) acts on itself by left multiplication: for any \(g, x \in\) \(G\), we can send \(x\) to \(g x\). For any \(x \in G\), we have \(\operatorname{Orb}(x)=G\) and \(\operatorname{Stab}(x)=\{e\}\). It gets more interesting if we take a subgroup \(H \subseteq G\) and let it act on \(G\) by left multiplication (i.e., we consider induced action of \(H\) on \(G\) ). In this case, for \(x \in G\), we have
+
+\[
+\operatorname{Orb}(x)=\{h x \mid h \in H\}=H x,
+\]
+
+that is a right cos
+  \end{itemize}
+
+  et of \(H\) Similarly we can get left cosets by letting \(H\) act on \(G\) from the right.
+  \textbf{Action by Conjugation}. There is another important way in which a group can act on itself, namely if \(g, x \in G\), we can send \(x\) to \(g x g^{-1}\). It is easy to check that this is an action of \(G\) on itself, called action by conjugation.
+\end{remark}
+
+\begin{definition}[Conjugacy class and centraliser]
+  The orbit of \(x \in G\) under action by conjugation given by
+
+\[
+\operatorname{Orb}(x)=\left\{g x g^{-1} \mid g \in G\right\}
+\]
+
+is called a conjugacy class of \(x\). The stabiliser
+
+\[
+\operatorname{Stab}(x)=\left\{g \in G \mid g x g^{-1}=x\right\}
+\]
+
+is called the centraliser of \(x\), and is usually denoted \(C_G(x)\).
+\end{definition}
+
+\section{The Orbit-Stabiliser Theorem}
+
+\begin{theorem}[The Obit-Stabiliser Theorem]
+Let \(G\) be a group acting on a set \(X\), and let \(x \in X\). Then there is a bijection
+
+\[
+\beta: \operatorname{Orb}(x) \longrightarrow\{\text { left cosets of } \operatorname{Stab}(x) \text { in } G\} \text { given by } \beta(g x)=g \operatorname{Stab}(x) .
+\]
+
+In particular, if \(G\) is finite, then \(|\operatorname{Orb}(x)|=|G| /|\operatorname{Stab}(x)|\).
+\end{theorem}
+
+\begin{proofidea}
+
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\begin{definition}[Transitive]
+An action of \(G\) on \(X\) is transitive if \(\operatorname{Orb}(x)=X\) for any \(x \in X\), i.e., there is one orbit only.
+\end{definition}
+
+

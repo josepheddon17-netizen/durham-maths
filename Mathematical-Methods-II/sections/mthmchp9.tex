@@ -1,0 +1,718 @@
+
+\section{The Eigenfunction Problem}
+
+\subsection{Adjoint Operators}
+
+\begin{definition}[Adjoint Operator]
+The adjoint of a differential operator \(L\), denoted \(L^*\), is defined through the inner product relation
+
+\[
+\boxed{
+\langle Ly,w\rangle=\langle y,L^*w\rangle
+}
+\]
+
+The adjoint boundary conditions must also be determined, giving the adjoint boundary-value problem \((L^*,BC^*)\).
+\end{definition}
+
+\begin{remark}
+To find the adjoint operator and its boundary conditions:
+\begin{enumerate}
+    \item Integrate by parts to transfer derivatives from \(y\) onto \(w\).
+    \item Identify the resulting differential operator \(L^*\).
+    \item Examine the boundary term \( [J(y,w)]_a^b \) and determine the boundary conditions that make it vanish.
+\end{enumerate}
+\end{remark}
+
+\begin{definition}[Self-Adjoint Boundary-Value Problem]
+A boundary-value problem is self-adjoint if
+
+\[
+\boxed{L=L^*, \qquad BC=BC^*}
+\]
+
+If the differential expression satisfies \(L=L^*\), but the boundary conditions do not agree with their adjoint conditions, the operator is called \textbf{formally self-adjoint}, but the full boundary-value problem is not self-adjoint.
+\end{definition}
+
+
+\section{Eigenfunction Properties}
+
+\begin{prop}[Eigenvalues of the Adjoint Problem]
+For the real boundary-value problems considered here, the adjoint eigenvalue problem has the same eigenvalues as the original problem.
+
+If
+
+\[
+Ly=\lambda r(x)y,
+\]
+
+then the corresponding adjoint eigenvalue problem is
+
+\[
+\boxed{
+L^*w=\lambda r(x)w
+}
+\]
+\end{prop}
+
+\begin{prop}[Orthogonality of Adjoint Eigenfunctions]
+Eigenfunctions corresponding to distinct eigenvalues are orthogonal to each other's adjoint eigenfunctions with respect to the weight \(r(x)\).
+
+Suppose
+
+\[
+\begin{aligned}
+Ly_j&=\lambda_j r(x)y_j,
+&
+L^*w_j&=\lambda_j r(x)w_j,\\
+Ly_k&=\lambda_k r(x)y_k,
+&
+L^*w_k&=\lambda_k r(x)w_k.
+\end{aligned}
+\]
+
+If \(\lambda_j\neq\lambda_k\), then
+
+\[
+\boxed{
+\langle y_j,r(x)w_k\rangle=0
+}
+\]
+\end{prop}
+
+\begin{proofidea}
+Use the adjoint relation to express \(\langle Ly_j,w_k\rangle\) in terms of \(L^*w_k\). Substituting the eigenvalue equations gives two expressions involving \(\lambda_j\) and \(\lambda_k\). Subtracting them establishes orthogonality.
+\end{proofidea}
+
+\begin{formalproof}
+By the definition of the adjoint,
+
+\[
+\begin{aligned}
+\langle Ly_j,w_k\rangle
+&=\langle y_j,L^*w_k\rangle\\
+\lambda_j\langle r y_j,w_k\rangle
+&=\lambda_k\langle y_j,rw_k\rangle.
+\end{aligned}
+\]
+
+For real-valued functions and real eigenvalues,
+
+\[
+(\lambda_j-\lambda_k)
+\langle y_j,rw_k\rangle=0.
+\]
+
+Since \(\lambda_j\neq\lambda_k\),
+
+\[
+\boxed{
+\langle y_j,rw_k\rangle=0.
+}
+\]
+\end{formalproof}
+
+\begin{remark}[Self-Adjoint Problems]
+For a self-adjoint problem, the adjoint eigenfunctions coincide with the original eigenfunctions. Therefore, eigenfunctions corresponding to distinct eigenvalues satisfy
+
+\[
+\boxed{
+\langle y_j,ry_k\rangle
+=
+\int_a^b y_j(x)y_k(x)r(x)\,\mathrm{d}x
+=0
+}
+\]
+
+for \(j\neq k\).
+\end{remark}
+
+
+\subsection{Inhomogeneous Problems: Representing a Function Through an Operator}
+
+\begin{remark}
+We now consider an inhomogeneous differential equation
+
+\[
+Lu=f.
+\]
+
+The objective is to represent the solution using the eigenfunctions of \(L\).
+
+The advantage of using eigenfunctions is that the operator acts on each eigenfunction through multiplication by its eigenvalue.
+\end{remark}
+
+\begin{method}[Solving \(Lu=f\)]
+Suppose we want to solve
+
+\[
+Lu=f(x)
+\]
+
+with homogeneous boundary conditions.
+
+\begin{enumerate}
+    \item \textbf{Solve the original eigenvalue problem:}
+
+    \[
+    Ly=\lambda r(x)y,
+    \qquad BC_1=BC_2=0.
+    \]
+
+    Obtain the eigenvalue-eigenfunction pairs
+
+    \[
+    (\lambda_j,y_j).
+    \]
+
+    \item \textbf{Solve the adjoint eigenvalue problem:}
+
+    \[
+    L^*w=\lambda r(x)w,
+    \qquad BC_1^*=BC_2^*=0.
+    \]
+
+    Obtain the corresponding pairs
+
+    \[
+    (\lambda_j,w_j).
+    \]
+
+    \item \textbf{Expand the solution in eigenfunctions:}
+
+    Assume
+
+    \[
+    u(x)=\sum_i c_i y_i(x).
+    \]
+
+    Starting with \(Lu=f\), take the inner product with \(w_k\):
+
+    \[
+    \begin{aligned}
+    Lu&=f,\\
+    \langle Lu,w_k\rangle&=\langle f,w_k\rangle,\\
+    \langle u,L^*w_k\rangle&=\langle f,w_k\rangle,\\
+    \langle u,\lambda_k r w_k\rangle
+    &=\langle f,w_k\rangle.
+    \end{aligned}
+    \]
+
+    Substituting the expansion for \(u\),
+
+    \[
+    \begin{aligned}
+    \lambda_k
+    \left\langle\sum_i c_i y_i,rw_k\right\rangle
+    &=\langle f,w_k\rangle\\
+    \lambda_k\sum_i c_i
+    \langle y_i,rw_k\rangle
+    &=\langle f,w_k\rangle.
+    \end{aligned}
+    \]
+
+    By orthogonality, all terms vanish except the \(k\)-th:
+
+    \[
+    \lambda_k c_k
+    \langle y_k,rw_k\rangle
+    =\langle f,w_k\rangle.
+    \]
+
+    \item \textbf{Determine the coefficients:}
+
+    For \(\lambda_k\neq0\),
+
+    \[
+    \boxed{
+    c_k=
+    \frac{\langle f,w_k\rangle}
+    {\lambda_k\langle y_k,rw_k\rangle}
+    }
+    \]
+\end{enumerate}
+\end{method}
+
+\begin{remark}
+The coefficient formula requires \(\lambda_k\neq0\). If zero is an eigenvalue, the corresponding coefficient cannot be determined by this formula; the solvability condition must instead be considered using the Fredholm alternative.
+\end{remark}
+
+
+\subsection{Inhomogeneous Boundary Conditions}
+
+\begin{remark}
+The previous method assumes homogeneous boundary conditions. We can reduce an inhomogeneous boundary-value problem to this case by separating the boundary conditions from the unknown function.
+\end{remark}
+
+\begin{method}[Solving with Inhomogeneous Boundary Conditions]
+Consider
+
+\[
+Lu=f(x),\qquad a<x<b,
+\]
+
+with
+
+\[
+B_1u=\gamma_1,
+\qquad
+B_2u=\gamma_2.
+\]
+
+Proceed as follows:
+
+\begin{enumerate}
+    \item Find a function \(u_2(x)\) satisfying the required boundary conditions:
+
+    \[
+    B_1u_2=\gamma_1,
+    \qquad
+    B_2u_2=\gamma_2.
+    \]
+
+    Typically, a simple polynomial is sufficient.
+
+    \item Write
+
+    \[
+    u=u_1+u_2.
+    \]
+
+    Substituting into the original problem gives
+
+    \[
+    \boxed{
+    Lu_1=f-Lu_2
+    }
+    \]
+
+    with homogeneous boundary conditions
+
+    \[
+    B_1u_1=0,
+    \qquad
+    B_2u_1=0.
+    \]
+
+    \item Solve the resulting homogeneous-boundary-condition problem for \(u_1\), using the eigenfunction expansion method.
+
+    \item Recover the original solution:
+
+    \[
+    \boxed{u=u_1+u_2}
+    \]
+\end{enumerate}
+\end{method}
+
+
+\section{Sturm--Liouville Theory}
+
+\begin{definition}[Weighted Sturm--Liouville Eigenvalue Problem]
+Using the sign convention adopted here, the weighted Sturm--Liouville eigenvalue problem is
+
+\[
+\boxed{
+Ly=-\lambda r(x)y
+}
+\]
+
+where \(r(x)\) is the weight function and
+
+\[
+\boxed{
+Ly=
+\frac{\mathrm{d}}{\mathrm{d}x}
+\left(p(x)\frac{\mathrm{d}y}{\mathrm{d}x}\right)
++q(x)y
+}
+\]
+
+For a regular Sturm--Liouville problem, \(p,q,r\) are real and sufficiently regular on the finite interval \([a,b]\), with
+
+\[
+p(x)>0,\qquad r(x)>0.
+\]
+\end{definition}
+
+\begin{definition}[Singular Sturm--Liouville Problem]
+A Sturm--Liouville problem is singular if the regularity conditions fail, for example if:
+\begin{itemize}
+    \item The interval is infinite.
+    \item \(p(x)\) or \(r(x)\) vanishes or becomes unbounded at an endpoint.
+    \item The coefficients are insufficiently regular at an endpoint.
+\end{itemize}
+\end{definition}
+
+
+\subsection{Transforming an Operator to Sturm--Liouville Form}
+
+\begin{method}[Integrating Factor Method]
+Consider a second-order differential operator
+
+\[
+Ly=a_2(x)y''+a_1(x)y'+a_0(x)y.
+\]
+
+We seek an integrating factor \(\mu(x)\) such that multiplying the operator by \(\mu\) gives the formally self-adjoint Sturm--Liouville form
+
+\[
+\frac{\mathrm{d}}{\mathrm{d}x}(py')+qy.
+\]
+
+Expanding,
+
+\[
+(py')'+qy
+=
+py''+p'y'+qy.
+\]
+
+Comparing coefficients with
+
+\[
+\mu Ly
+=
+\mu a_2y''+\mu a_1y'+\mu a_0y,
+\]
+
+gives
+
+\[
+\begin{aligned}
+p&=\mu a_2,\\
+p'&=\mu a_1,\\
+q&=\mu a_0.
+\end{aligned}
+\]
+
+Substituting \(p=\mu a_2\) into the second equation,
+
+\[
+(\mu a_2)'=\mu a_1.
+\]
+
+Expanding and rearranging,
+
+\[
+\frac{\mu'}{\mu}
+=
+\frac{a_1-a_2'}{a_2}.
+\]
+
+Integrating,
+
+\[
+\boxed{
+\mu(x)=
+\exp\left(
+\int\frac{a_1(x)-a_2'(x)}{a_2(x)}\,\mathrm{d}x
+\right)
+}
+\]
+
+The Sturm--Liouville coefficients are then
+
+\[
+\boxed{
+p=\mu a_2,
+\qquad
+q=\mu a_0.
+}
+\]
+\end{method}
+
+
+\subsection{Further Properties of the Sturm--Liouville Operator}
+
+\begin{theorem}[Orthogonality of Eigenfunctions]
+For a self-adjoint Sturm--Liouville problem, eigenfunctions corresponding to distinct eigenvalues are orthogonal with respect to the weight \(r(x)\):
+
+\[
+\boxed{
+\int_a^b y_j(x)y_k(x)r(x)\,\mathrm{d}x=0,
+\qquad \lambda_j\neq\lambda_k.
+}
+\]
+\end{theorem}
+
+\begin{remark}
+This follows from the orthogonality property of self-adjoint eigenvalue problems, together with the Sturm--Liouville weighting function.
+\end{remark}
+
+\begin{theorem}[Reality of Eigenvalues]
+For a regular self-adjoint Sturm--Liouville problem with real coefficients, all eigenvalues are real.
+\end{theorem}
+
+\begin{proofidea}
+Take the complex conjugate of the eigenvalue equation and use self-adjointness to show that \(\lambda_k=\overline{\lambda_k}\).
+\end{proofidea}
+
+\begin{formalproof}
+Consider
+
+\[
+Ly_k=-\lambda_k r y_k.
+\]
+
+Since \(p,q,r\) are real, the operator is real, so taking complex conjugates gives
+
+\[
+L\overline{y_k}
+=
+-\overline{\lambda_k}r\overline{y_k}.
+\]
+
+Taking the inner product with \(y_k\),
+
+\[
+\langle y_k,L\overline{y_k}\rangle
+=
+-\overline{\lambda_k}
+\langle y_k,r\overline{y_k}\rangle.
+\]
+
+By self-adjointness,
+
+\[
+\begin{aligned}
+\langle y_k,L\overline{y_k}\rangle
+&=\langle Ly_k,\overline{y_k}\rangle\\
+&=-\lambda_k
+\langle ry_k,\overline{y_k}\rangle\\
+&=-\lambda_k
+\langle y_k,r\overline{y_k}\rangle.
+\end{aligned}
+\]
+
+Equating the two expressions,
+
+\[
+(\lambda_k-\overline{\lambda_k})
+\langle y_k,r\overline{y_k}\rangle=0.
+\]
+
+Since \(y_k\neq0\) and \(r(x)>0\),
+
+\[
+\langle y_k,r\overline{y_k}\rangle>0.
+\]
+
+Therefore,
+
+\[
+\boxed{\lambda_k=\overline{\lambda_k}}
+\]
+
+and all eigenvalues are real.
+\end{formalproof}
+
+\begin{theorem}[Completeness of Sturm--Liouville Eigenfunctions]
+For a regular Sturm--Liouville problem, the eigenfunctions \(\{y_k\}\) form a complete orthogonal set in the weighted space \(L_r^2([a,b])\).
+
+Thus, any function \(h(x)\) satisfying
+
+\[
+\int_a^b |h(x)|^2r(x)\,\mathrm{d}x<\infty
+\]
+
+can be expanded in the weighted \(L^2\) sense as
+
+\[
+\boxed{
+h(x)=\sum_{k=0}^{\infty}c_ky_k(x).
+}
+\]
+
+The coefficients are given by
+
+\[
+\boxed{
+c_j=
+\frac{
+\displaystyle\int_a^b h(x)y_j(x)r(x)\,\mathrm{d}x
+}{
+\displaystyle\int_a^b y_j^2(x)r(x)\,\mathrm{d}x
+}.
+}
+\]
+\end{theorem}
+
+\begin{proofidea}
+Take the weighted inner product of the expansion with an individual eigenfunction \(y_j\). Orthogonality eliminates every coefficient except \(c_j\).
+\end{proofidea}
+
+\begin{formalproof}
+Starting with
+
+\[
+h(x)=\sum_{k=0}^{\infty}c_ky_k(x),
+\]
+
+take the weighted inner product with \(y_j\):
+
+\[
+\begin{aligned}
+\langle h,y_j\rangle_r
+&=\left\langle
+\sum_{k=0}^{\infty}c_ky_k,y_j
+\right\rangle_r\\
+&=\sum_{k=0}^{\infty}
+c_k\langle y_k,y_j\rangle_r\\
+&=c_j\langle y_j,y_j\rangle_r.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{
+c_j=
+\frac{\langle h,y_j\rangle_r}
+{\langle y_j,y_j\rangle_r}
+=
+\frac{
+\displaystyle\int_a^b h(x)y_j(x)r(x)\,\mathrm{d}x
+}{
+\displaystyle\int_a^b y_j^2(x)r(x)\,\mathrm{d}x
+}.
+}
+\]
+\end{formalproof}
+
+
+\section{Existence of the Eigenfunction Expansion via the Fredholm Alternative}
+
+\begin{remark}
+The eigenfunction expansion method assumes that the inhomogeneous problem
+
+\[
+Lu=f
+\]
+
+can be solved subject to the prescribed boundary conditions.
+
+However, a solution does not always exist. The Fredholm alternative provides the conditions under which the problem is solvable.
+\end{remark}
+
+\begin{prop}[Fredholm Alternative]
+For a linear boundary-value problem \(Lu=f\), with the appropriate boundary conditions, one of two cases occurs:
+
+\begin{enumerate}
+    \item The homogeneous adjoint problem
+
+    \[
+    L^*w=0
+    \]
+
+    has only the trivial solution.
+
+    In this case, the inhomogeneous problem has a unique solution for every admissible \(f\).
+
+    \item The homogeneous adjoint problem has a non-trivial solution.
+    
+    In this case, additional compatibility conditions on \(f\) are required for a solution to exist.
+\end{enumerate}
+\end{prop}
+
+\begin{prop}[Fredholm Solvability Condition]
+If the homogeneous adjoint problem has a non-trivial solution, then the inhomogeneous problem
+
+\[
+Lu=f
+\]
+
+has a solution if and only if
+
+\[
+\boxed{
+\langle w,f\rangle=0
+\qquad
+\text{for every }w\in\ker(L^*).
+}
+\]
+
+If this condition holds, the solution is generally non-unique. If it fails for even one \(w\in\ker(L^*)\), no solution exists.
+\end{prop}
+
+\begin{remark}
+If \(\ker(L^*)\) is one-dimensional, only one orthogonality condition needs to be checked.
+\end{remark}
+
+
+\subsection{Revisiting the Coefficient Formula}
+
+\begin{remark}
+The coefficient formula for the inhomogeneous problem contains the eigenvalue in its denominator:
+
+\[
+c_k=
+\frac{\langle f,w_k\rangle}
+{\lambda_k\langle y_k,rw_k\rangle}.
+\]
+
+If zero is not an eigenvalue of the adjoint problem, there is no zero-mode obstruction.
+
+However, if zero is an adjoint eigenvalue, then the corresponding eigenfunctions belong to
+
+\[
+\ker(L^*).
+\]
+
+The Fredholm alternative therefore requires
+
+\[
+\boxed{
+\langle f,w\rangle=0
+\qquad
+\text{for every }w\in\ker(L^*).
+}
+\]
+
+In the one-dimensional case, this reduces to checking
+
+\[
+\boxed{\langle f,w_0\rangle=0.}
+\]
+
+If this condition fails, the equation \(Lu=f\) has no solution.
+\end{remark}
+
+
+\section{Extension to Higher Dimensions}
+
+\begin{remark}
+The theory of adjoint operators, self-adjointness, orthogonality and the Fredholm alternative extends naturally to higher-dimensional domains.
+\end{remark}
+
+Let
+
+\[
+\mathcal{D}\subset\mathbb{R}^m
+\]
+
+be a spatial domain. For scalar functions \(u(\mathbf{x})\) and \(v(\mathbf{x})\), define the inner product by
+
+\[
+\boxed{
+\langle u,v\rangle
+=
+\int_{\mathcal{D}}
+u(\mathbf{x})\overline{v(\mathbf{x})}\,\mathrm{d}V.
+}
+\]
+
+The adjoint operator is defined by the same relation as in one dimension:
+
+\[
+\boxed{
+\langle Lu,v\rangle
+=
+\langle u,L^*v\rangle.
+}
+\]
+
+The boundary conditions again form part of the definition of the operator.
+
+\begin{remark}
+The underlying theory remains unchanged in higher dimensions. The main additional difficulty is generally finding the eigenfunctions explicitly for a given spatial geometry.
+\end{remark}

@@ -1,0 +1,170 @@
+\section{Subgroups}
+
+\begin{definition}[Subgroups]
+Let \(G\) be a group. A subset \(H \subseteq G\) is said to be a subgroup if
+\begin{itemize}
+\item[i)] \(e \in H\), where \(e\) is the identity in \(G\) (this condition is just to preclude the possibility that \(H=\varnothing\) ).
+\item[ii)] For any \(h_1, h_2 \in H\), we have \(h_1 h_2 \in H\).
+\item[iii)] For any \(h \in H\), we have \(h^{-1} \in H\).
+\end{itemize}
+
+A subgroup \(H \subseteq G\) is called proper if \(H \neq G . H\) is trivial if \(H=\{e\}\).
+\end{definition}
+
+\begin{example}\emph{}
+
+  \begin{itemize}
+
+\item[-] Every element \(g \in G\) generates a cyclic subgroup \(\langle g\rangle\), e.g.
+\[
+\begin{aligned}
+& \langle\overline{2}\rangle=\{\overline{0}, \overline{2}, \overline{4}\} \subset \mathbb{Z} / 6 . \\
+& \langle r\rangle=\left\{e, r, \ldots, r^{n-1}\right\} \subset D_n . \\
+& \langle 2\rangle=2 \mathbb{Z} \subset \mathbb{Z} .
+\end{aligned}
+\]
+\item[-] Diagonal \(n \times n\) matrices with real entries form a subgroup of \(\left(\mathrm{M}_n(\mathbb{R}),+\right)\).
+\item[-] Any vector subspace of a vector space is a subgroup.
+\end{itemize}
+\end{example}
+
+\section{Cosets and Lagrange's Theorem}
+
+We aim to prove the following theorem:
+
+\begin{theorem}[Lagrange's Theorem]
+Let \(G\) be a finite group and \(H \subseteq G\) a subgroup. Then \(|H|\) divides \(|G|\).
+\end{theorem}
+
+To prove this theorem, we will need to define cosets. Let \(G\) be a group and \(H \subseteq G\) a subgroup. We will split \(G\) into disjoint subsets, called cosets, using \(H\). These subsets are counterparts of equivalence classes of elements modulo an ideal in a ring.
+
+\begin{definition}[Cosets]
+Let \(g \in G\). The set
+
+\[
+g H:=\{g h \mid h \in H\}
+\]
+
+is called the left coset of \(H\) with respect to \(g\). Similarly,
+
+\[
+H g:=\{h g \mid h \in H\}
+\]
+
+is called the right coset of \(H\) with respect to \(g\). If \(G\) is abelian, then obviously \(g H=H g\). Note also that \(e H=H e=H\).
+\end{definition}
+
+\begin{example}\emph{}
+  
+\begin{itemize}\item[-] Let \(G=\mathbb{Z}\) and \(H=2 \mathbb{Z}\). Then we write cosets additively: \(g+H\) instead of \(g H\) (because the operation in \(\mathbb{Z}\) is written as +):
+
+\[
+\begin{aligned}
+0+H & =H=2 \mathbb{Z} \\
+1+H & =\{1+2 n \mid n \in \mathbb{Z}\} \\
+2+H & =\{2+2 n \mid n \in \mathbb{Z}\}=H \\
+& \ldots
+\end{aligned}
+\]
+
+We see that there are only two different cosets: \(2 \mathbb{Z}\) and \(1+2 \mathbb{Z}\).
+\item[-] Take \(G=D_3\) and \(H=\langle s\rangle=\{e, s\}\). The left cosets are:
+
+\[
+e H=H, \quad r H, \quad r^2 H .
+\]
+
+What about \(r s H\) and \(r^2 s H\) ? Well,
+
+\[
+r s H=\{r s h \mid h \in H\}=\left\{r h^{\prime} \mid h^{\prime}:=s h \in H\right\}=r H
+\]
+
+and similarly \(r^2 s H=r^2 H\).
+How do we know that \(r H \neq r^2 H\) ? If this were the case, there would exist some \(h, h^{\prime} \in H\) such that \(r h=r^2 h^{\prime}\). But this means that \(h\left(h^{\prime}\right)^{-1}=r\), which is impossible since the LHS is in \(H\) and \(r \notin H\).
+\end{itemize}
+\end{example}
+
+\begin{lemma}
+The cosets form a partition of \(G\), that is,
+
+\[
+G=\bigcup_{g \in G} g H,
+\]
+
+and for two cosets \(g H, g^{\prime} H\) either \(g H=g^{\prime} H\) or \(g H \cap g^{\prime} H=\varnothing\) (disjoint sets).
+\end{lemma}
+
+\begin{proofidea}
+
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}   
+
+
+\begin{lemma}
+Let \(G\) be a finite group and \(H \subseteq G\) a subgroup. Then every (left) coset of \(H\) in \(G\) has precisely \(|H|\) elements. In particular, \(|G|=m \cdot|H|\), where \(m\) is the number of (left) cosets.
+\end{lemma}
+
+\begin{proofidea}
+    
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}       
+
+\begin{corollary}
+  Let \(G\) be a finite group, \(g \in G\). Then \(\operatorname{ord}(g)\) divides \(|G|\)
+\end{corollary}
+
+\begin{proofidea}
+
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+\begin{definition}[Index of a Subgroup]
+  Let \(G\) be a finite group and \(H \subseteq G\) a subgroup. The integer \(|G| /|H|\), that is, the number of cosets of \(H\), is called the index of \(H\) in \(G\); the index is denoted by \([G: H]\).
+\end{definition}
+
+\begin{remark}
+  We can define the index of a subgroup for infinite groups as well.
+\end{remark}
+
+\begin{example}
+  
+We find all the subgroups of \(S_3\). If \(H \subseteq S_3\) is a subgroup, Lagrange's Theorem implies that \(|H|\) is 1,2,3 or 6. The possibilities are:
+\(|H|=1: H\) must be the trivial subgroup \(\{e\}\).
+\(|H|=2: H=\{e, x\}\), where \(x \in S_3\) is an element of order 2, that is (by Lemma 4.13), a product of disjoint 2-cycles. But in \(S_3\) we do not have products of two or more 2-cycles, so \(x\) is one of (12), (13) or (23). For each such \(x\) we get a different group, since \(x^2=e\).
+\(|H|=3: H=\left\{e, x, x^2\right\}\), where \(x\) is of order 3, that is, a 3-cycle: (123) or (132). Here we only get one group, because if \(x=(123)\), then \(x^2=(132)\), and if \(x=(132)\), then \(x^2=(123)\).
+\(|H|=6: H\) must be all of \(S_3\).
+Here is a diagram of the subgroup structure, where the lines indicate containment:
+
+\end{example}
+
+\section{Application to Number Theory}
+
+An application of Lagrange's Theorem is an easy proof to Euler-Fermat Theorem. For a natural number \(n\), let \(\varphi(n)\) be the number of positive integers \(1,2, \ldots, n-1\) which are coprime to \(n\) (this is the Euler \(\varphi\)-function). If \(p\) is a prime, then \(\varphi(p)=p-1\).
+
+\begin{theorem}[Euler-Fermat]
+  Let \(a \in \mathbb{N}\) be coprime to \(n\). Then
+
+\[
+a^{\varphi(n)} \equiv 1 \quad(\bmod n) .
+\]
+\end{theorem}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+

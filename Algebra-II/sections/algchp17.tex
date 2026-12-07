@@ -1,0 +1,74 @@
+\begin{definition}[General and Special Linear Group]
+
+Let \(R\) be a commutative ring and \(n \in \mathbb{N}\). The general linear group over \(R\) is
+
+\[
+\operatorname{GL}_n(R):=\left\{A \in \mathrm{M}_n(R) \mid \operatorname{det}(A) \in R^{\times}\right\} .
+\]
+
+The special linear group over \(R\) is
+
+\[
+\operatorname{SL}_n(R):=\left\{A \in \mathrm{M}_n(R) \mid \operatorname{det}(A)=1\right\} .
+\]
+  
+\end{definition}
+
+Note that if \(R\) is a field, then \(\operatorname{det}(A) \in R^{\times} \Leftrightarrow \operatorname{det}(A) \neq 0\). One can show (as in linear algebra over a field) that a matrix \(A \in \mathrm{M}_n(R)\) is invertible if and only if \(\operatorname{det}(A) \in R^{\times}\). Therefore, \(\operatorname{GL}_n(R)\) is the group of units of the non-commutative ring of matrices \(\mathrm{M}_n(R)\). One can also show (as in linear algebra) that the determinant defines a homomorphism
+
+\[
+\operatorname{det}: \mathrm{GL}_n(R) \longrightarrow R^{\times},
+\]
+
+so that \(\operatorname{SL}_n(R)=\operatorname{ker}(\operatorname{det})\) is a normal subgroup of \(\operatorname{GL}_n(R)\). In fact, it is easy to show (do this!) that det is surjective, so FIT implies that
+
+\[
+\operatorname{GL}_n(R) / \operatorname{SL}_n(R) \cong R^{\times} .
+\]
+
+\begin{example}
+  
+  \begin{itemize}\emph{}
+  \item[-] When \(R=\mathbb{R}\) or \(\mathbb{C}\), the groups \(\operatorname{GL}_n(R), \operatorname{SL}_n(R)\) are examples of so-called Lie groups. This means that they are "spaces" (topological manifolds) , and as such they are fundamental in physics. This will be discussed in Representation Theory IV.
+\item[-] Let \(R=\mathbb{Z}\), we get group \(\mathrm{GL}_n(\mathbb{Z})\) and \(\mathrm{SL}_n(\mathbb{Z})\) of integer matrices with non-zero determinant and determinant 1 respectively. The only units of \(\mathbb{Z}\) are ±1, so
+
+\[
+\mathrm{GL}_n(\mathbb{Z}) / \mathrm{SL}_n(\mathbb{Z}) \cong \mathbb{Z} / 2 .
+\]
+
+\item[-] Let \(\mathbb{F}_q\) be the finite field with \(q\) elements. We will compute the order of the groups \(\operatorname{GL}_2\left(\mathbb{F}_q\right)\) and \(\mathrm{SL}_2\left(\mathbb{F}_q\right)\). It is easiest to start with \(\mathrm{SL}_2\left(\mathbb{F}_q\right)\) : a matrix
+
+\[
+\left(\begin{array}{ll}
+x & y \\
+z & w
+\end{array}\right) \in \mathrm{M}_2\left(\mathbb{F}_q\right)
+\]
+
+lies in \(\operatorname{SL}_2\left(\mathbb{F}_q\right)\) if and only if \(x w-y z=1\). If \(x \neq 0\), then \(w=x^{-1}(1+y z)\) is uniquely determined and there are \(q-1, q\), and \(q\) choices for \(x, y\) and \(z\), respectively; hence \((q-1) q^2\) possible matrices. If \(x=0\), we have \(z=y^{-1}\), so \(w\) is a free variable ( \(q\) choices), while \(y\) is an arbitrary unit \((q-1\) choices); hence \((q-1) q\) possible matrices. Thus we get a total of
+
+\[
+\left|\operatorname{SL}_2\left(\mathbb{F}_q\right)\right|=(q-1) q^2+(q-1) q=(q-1) q(q+1) .
+\]
+
+Now, since
+
+\[
+\mathrm{GL}_2\left(\mathbb{F}_q\right) / \mathrm{SL}_2\left(\mathbb{F}_q\right) \cong \mathbb{F}_q^{\times},
+\]
+
+Lagrange's theorem implies that
+
+\[
+\left|\mathrm{GL}_2\left(\mathbb{F}_q\right)\right|=(q-1)\left|\mathrm{SL}_2\left(\mathbb{F}_q\right)\right|=(q-1)^2 q(q+1) .
+\]
+
+\item[-] Another way to compute the order of \(\mathrm{GL}_2\left(\mathbb{F}_q\right)\) is the following. Recall from Linear Algebra that a matrix has non-zero determinant if and only if its rows are linearly independent. Thus, we can identify matrices in \(\operatorname{GL}_2\left(\mathbb{F}_q\right)\) with (ordered) pairs of vectors in \(\mathbb{F}_q^2\). The first (row) vector \(\mathbf{v}_{\mathbf{1}}\) can be any non-zero, so there are \(q^2-1\) choices for it. The second row \(\mathbf{v}_{\mathbf{2}}\) should not be linearly dependent with \(\mathbf{v}_{\mathbf{1}}\), i.e. \(\mathbf{v}_{\mathbf{2}} \neq \lambda \mathbf{v}_{\mathbf{1}}\), where \(\lambda \in \mathbb{F}_q\). Since \(\lambda\) can take \(q\) values, \(\mathbf{v}_{\mathbf{2}}\) can be any vector except for \(q\) multiples of \(\mathbf{v}_{\mathbf{1}}\), so there are \(q^2-q\) choices for \(\mathbf{v}_{\mathbf{2}}\). Altogether,
+
+\[
+\left|\mathrm{GL}_2\left(\mathbb{F}_q\right)\right|=\left(q^2-1\right)\left(q^2-q\right),
+\]
+
+which is the same number we obtained previously.
+\end{itemize}
+\end{example}

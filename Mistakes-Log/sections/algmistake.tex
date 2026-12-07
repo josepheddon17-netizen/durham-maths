@@ -786,3 +786,1309 @@ Thus, when direct application fails, try a small integer translation and expand 
 
 More generally, substitutions \(x\mapsto x+c\) for \(c\in\mathbb{Z}\) preserve irreducibility over \(\mathbb{Q}\).
 \end{method}
+
+\section{Homomorphisms}
+
+\subsection{Mistakes and Tips}
+
+\begin{mistake}[Preserving the Multiplicative Identity]
+Under the unital homomorphism convention,
+\[
+f(1_R)=1_S.
+\]
+
+This condition is separate from preserving addition and multiplication. A map satisfying the latter two properties is not necessarily a unital ring homomorphism.
+
+For example, the zero map
+\[
+f:R\rightarrow S,\qquad f(a)=0_S
+\]
+preserves addition and multiplication, but is not unital when \(S\) is a non-zero ring.
+
+Always check that the identity is preserved when verifying a ring homomorphism.
+\end{mistake}
+
+\begin{mistake}[Preserving Operations Does Not Mean Preserving Elements]
+A ring homomorphism preserves the ring operations, not necessarily the elements themselves.
+
+In particular,
+\[
+f(a+b)=f(a)+f(b),
+\qquad
+f(ab)=f(a)f(b).
+\]
+
+However, it is not generally true that
+\[
+f(a)=a,
+\]
+since \(R\) and \(S\) may be different rings.
+
+Be careful that the expressions on either side of a homomorphism identity belong to the appropriate rings.
+\end{mistake}
+
+\begin{mistake}[Injectivity and the Kernel]
+A homomorphism is injective if and only if its kernel contains only the zero element:
+\[
+\boxed{
+f\text{ injective}
+\iff
+\ker f=\{0_R\}.
+}
+\]
+
+The kernel is a subset of the domain \(R\), not the codomain \(S\).
+
+To prove injectivity, a particularly efficient approach is to suppose
+\[
+f(a)=f(b).
+\]
+
+Then use additivity and preservation of negatives to obtain
+\[
+f(a-b)=0_S.
+\]
+
+Thus \(a-b\in\ker f\). If the kernel is trivial, then \(a-b=0_R\), giving \(a=b\).
+
+Do not confuse the kernel with the image: the kernel identifies elements mapped to zero, whereas the image consists of all elements that are actually attained.
+\end{mistake}
+
+\begin{mistake}[Surjectivity and the Codomain]
+A map \(f:R\rightarrow S\) is surjective if and only if
+\[
+\operatorname{Im}f=S.
+\]
+
+It is important that surjectivity is defined relative to the codomain.
+
+A map may have the same formula and domain but be surjective for one codomain and not another.
+
+To prove surjectivity, take an arbitrary \(s\in S\) and explicitly construct an \(r\in R\) such that
+\[
+f(r)=s.
+\]
+
+It is not sufficient to demonstrate that some elements of \(S\) have preimages.
+\end{mistake}
+
+\begin{mistake}[A Ring Isomorphism Must Preserve Both Operations]
+A bijection between two rings is not necessarily a ring isomorphism.
+
+An isomorphism must be:
+\begin{itemize}
+    \item A homomorphism: preserves addition, multiplication and the identity.
+    \item Injective: distinct elements have distinct images.
+    \item Surjective: every element of the codomain is attained.
+\end{itemize}
+
+A bijection alone establishes no compatibility between the ring structures.
+
+Conversely, once a bijective homomorphism has been established, its inverse is automatically a homomorphism. There is no need to verify the inverse separately.
+\end{mistake}
+
+\begin{mistake}[The Image and Kernel Have Different Algebraic Structures]
+For a ring homomorphism \(f:R\rightarrow S\),
+\[
+\ker f\subseteq R,
+\qquad
+\operatorname{Im}f\subseteq S.
+\]
+
+The kernel is an ideal of \(R\), whereas the image is a subring of \(S\) (under the unital convention).
+
+In particular, the kernel need not be a subring with the same multiplicative identity as \(R\), since it contains \(0_R\), not \(1_R\), unless \(R\) is the zero ring.
+
+Do not automatically treat kernels and images as ideals: the kernel is always an ideal, but the image need not be an ideal of the codomain.
+\end{mistake}
+
+\begin{mistake}[Distinguishing a Direct Product from a Direct Sum]
+For two rings \(R\) and \(S\), the direct product
+\[
+R\times S
+\]
+consists of all ordered pairs \((r,s)\), with componentwise operations.
+
+For a finite number of rings, the direct product and direct sum coincide as sets and as rings.
+
+For infinitely many rings, however, the direct product allows arbitrary tuples, whereas the direct sum consists only of tuples with finitely many non-zero components.
+
+Do not assume these constructions are interchangeable in the infinite case.
+\end{mistake}
+
+\begin{mistake}[Multiplication in a Direct Product]
+Multiplication in \(R\times S\) is componentwise:
+\[
+(r,s)(r',s')=(rr',ss').
+\]
+
+It is not defined by cross-multiplying the components.
+
+The multiplicative identity is
+\[
+1_{R\times S}=(1_R,1_S),
+\]
+and the additive identity is
+\[
+0_{R\times S}=(0_R,0_S).
+\]
+
+The two coordinates operate independently. In particular,
+\[
+(r,0)(0,s)=(0,0).
+\]
+
+This also means that if both \(R\) and \(S\) are non-zero rings, then \(R\times S\) has non-zero zero divisors and therefore cannot be an integral domain.
+\end{mistake}
+
+
+\subsection{Methods}
+
+\begin{method}[Verifying a Ring Homomorphism]
+To establish that a function
+\[
+f:R\rightarrow S
+\]
+is a unital ring homomorphism, verify the following three properties for arbitrary \(a,b\in R\):
+\[
+\boxed{
+\begin{aligned}
+f(1_R)&=1_S,\\
+f(a+b)&=f(a)+f(b),\\
+f(ab)&=f(a)f(b).
+\end{aligned}
+}
+\]
+
+A useful order is:
+
+\begin{enumerate}
+    \item Check that the identity is preserved.
+    \item Check preservation of addition.
+    \item Check preservation of multiplication.
+\end{enumerate}
+
+The remaining properties, such as preservation of zero and negatives, follow automatically.
+
+In particular, there is no need to verify separately that
+\[
+f(0_R)=0_S
+\quad\text{or}\quad
+f(-a)=-f(a).
+\]
+\end{method}
+
+\begin{method}[Useful Consequences of a Ring Homomorphism]
+Let \(f:R\rightarrow S\) be a unital ring homomorphism.
+
+The defining properties imply several useful identities.
+
+\textbf{Zero and negatives:}
+\[
+\begin{aligned}
+f(0_R)&=0_S,\\
+f(-a)&=-f(a).
+\end{aligned}
+\]
+
+\textbf{Subtraction:}
+\[
+f(a-b)=f(a)-f(b).
+\]
+
+\textbf{Powers:}
+For every integer \(n\geq 0\),
+\[
+f(a^n)=f(a)^n.
+\]
+
+In particular,
+\[
+f(1_R)=1_S.
+\]
+
+\textbf{Units and inverses:}
+
+If \(a\in R^\times\), then
+\[
+\boxed{
+f(a)\in S^\times,
+\qquad
+f(a^{-1})=f(a)^{-1}.
+}
+\]
+
+Indeed,
+\[
+f(a)f(a^{-1})
+=f(aa^{-1})
+=f(1_R)
+=1_S.
+\]
+
+Thus homomorphisms preserve units, although they do not necessarily reflect them: a non-unit in \(R\) may map to a unit in \(S\).
+
+These identities are particularly useful when checking homomorphisms involving polynomial expressions, inverses and powers.
+\end{method}
+
+\begin{method}[Proving the Kernel Is an Ideal]
+Let \(f:R\rightarrow S\) be a ring homomorphism.
+
+Recall
+\[
+\ker f=\{a\in R:f(a)=0_S\}.
+\]
+
+To establish that \(\ker f\) is an ideal of \(R\), use the following properties.
+
+\textbf{1. Non-empty:}
+\[
+f(0_R)=0_S
+\quad\Longrightarrow\quad
+0_R\in\ker f.
+\]
+
+\textbf{2. Closed under subtraction:}
+
+If \(a,b\in\ker f\), then
+\[
+\begin{aligned}
+f(a-b)
+&=f(a)-f(b)\\
+&=0_S-0_S\\
+&=0_S.
+\end{aligned}
+\]
+
+Hence \(a-b\in\ker f\).
+
+\textbf{3. Absorption under multiplication:}
+
+For any \(r\in R\) and \(a\in\ker f\),
+\[
+\begin{aligned}
+f(ra)&=f(r)f(a)=0_S,\\
+f(ar)&=f(a)f(r)=0_S.
+\end{aligned}
+\]
+
+Thus
+\[
+ra,ar\in\ker f.
+\]
+
+Therefore,
+\[
+\boxed{\ker f\triangleleft R.}
+\]
+
+This result is fundamental when studying quotient rings and the first isomorphism theorem.
+\end{method}
+
+\begin{method}[Proving Injectivity Using the Kernel]
+To prove that a ring homomorphism \(f:R\rightarrow S\) is injective, it is often easier to calculate its kernel than to compare arbitrary pairs of elements.
+
+The key equivalence is
+\[
+\boxed{
+f\text{ injective}
+\iff
+\ker f=\{0_R\}.
+}
+\]
+
+\textbf{Forward direction:}
+
+Suppose \(f\) is injective. Since
+\[
+f(0_R)=0_S,
+\]
+if \(a\in\ker f\), then
+\[
+f(a)=0_S=f(0_R).
+\]
+
+Injectivity gives \(a=0_R\).
+
+Therefore,
+\[
+\ker f=\{0_R\}.
+\]
+
+\textbf{Reverse direction:}
+
+Suppose \(\ker f=\{0_R\}\).
+
+If \(f(a)=f(b)\), then
+\[
+f(a-b)=f(a)-f(b)=0_S.
+\]
+
+Hence \(a-b\in\ker f\), so
+\[
+a-b=0_R.
+\]
+
+Therefore \(a=b\), proving injectivity.
+
+This is particularly useful when the homomorphism is defined by a complicated algebraic expression.
+\end{method}
+
+\begin{method}[Proving a Ring Isomorphism]
+To prove that two rings \(R\) and \(S\) are isomorphic, construct a function
+\[
+f:R\rightarrow S
+\]
+and establish that it is a bijective homomorphism.
+
+A systematic procedure is:
+
+\begin{enumerate}
+    \item Define the proposed map \(f\).
+    \item Verify that \(f\) preserves the identity, addition and multiplication.
+    \item Establish injectivity, preferably by calculating \(\ker f\).
+    \item Establish surjectivity by taking an arbitrary \(s\in S\) and constructing a preimage \(r\in R\).
+\end{enumerate}
+
+Conclude that
+\[
+\boxed{R\cong S.}
+\]
+
+An alternative is to construct an inverse map
+\[
+g:S\rightarrow R.
+\]
+
+If both maps are homomorphisms and
+\[
+g\circ f=\operatorname{id}_R,
+\qquad
+f\circ g=\operatorname{id}_S,
+\]
+then \(f\) is an isomorphism.
+
+In particular, constructing an explicit inverse establishes both injectivity and surjectivity.
+\end{method}
+
+\begin{method}[The Inverse of a Ring Isomorphism]
+If
+\[
+f:R\rightarrow S
+\]
+is a bijective ring homomorphism, then
+\[
+f^{-1}:S\rightarrow R
+\]
+is also a ring homomorphism.
+
+For \(u,v\in S\), let
+\[
+a=f^{-1}(u),\qquad b=f^{-1}(v).
+\]
+
+Then
+\[
+\begin{aligned}
+f^{-1}(u+v)
+&=f^{-1}(f(a)+f(b))\\
+&=f^{-1}(f(a+b))\\
+&=a+b\\
+&=f^{-1}(u)+f^{-1}(v).
+\end{aligned}
+\]
+
+Similarly,
+\[
+\begin{aligned}
+f^{-1}(uv)
+&=f^{-1}(f(a)f(b))\\
+&=f^{-1}(f(ab))\\
+&=ab\\
+&=f^{-1}(u)f^{-1}(v).
+\end{aligned}
+\]
+
+Finally,
+\[
+f^{-1}(1_S)=1_R.
+\]
+
+Therefore the inverse is automatically a unital homomorphism.
+
+This means that once bijectivity and the homomorphism properties have been established, no additional proof is needed to show that the inverse preserves the ring operations.
+\end{method}
+
+\begin{method}[Direct Products of Rings]
+Given rings \(R\) and \(S\), their direct product is
+\[
+R\times S=\{(r,s):r\in R,\ s\in S\}.
+\]
+
+The operations are defined componentwise:
+\[
+\begin{aligned}
+(r,s)+(r',s')
+&=(r+r',s+s'),\\
+(r,s)(r',s')
+&=(rr',ss').
+\end{aligned}
+\]
+
+The additive and multiplicative identities are
+\[
+\boxed{
+0_{R\times S}=(0_R,0_S),
+\qquad
+1_{R\times S}=(1_R,1_S).
+}
+\]
+
+The additive inverse is
+\[
+-(r,s)=(-r,-s).
+\]
+
+A pair \((r,s)\) is a unit in \(R\times S\) if and only if both coordinates are units:
+\[
+\boxed{
+(r,s)\in(R\times S)^\times
+\iff
+r\in R^\times
+\text{ and }
+s\in S^\times.
+}
+\]
+
+When both coordinates are units, the inverse is
+\[
+(r,s)^{-1}=(r^{-1},s^{-1}).
+\]
+
+Similarly, a pair is a zero divisor if at least one coordinate is a zero divisor or is zero in a non-zero component ring.
+
+The componentwise structure means that most algebraic calculations in a direct product can be performed independently in each coordinate.
+\end{method}
+
+\begin{method}[Projection Maps from Direct Products]
+For the direct product \(R\times S\), define the coordinate projections
+\[
+\begin{aligned}
+\pi_R:R\times S&\rightarrow R,
+&
+\pi_R(r,s)&=r,\\
+\pi_S:R\times S&\rightarrow S,
+&
+\pi_S(r,s)&=s.
+\end{aligned}
+\]
+
+Both projections are surjective ring homomorphisms.
+
+For example,
+\[
+\begin{aligned}
+\pi_R((r,s)+(r',s'))
+&=r+r'\\
+&=\pi_R(r,s)+\pi_R(r',s'),
+\end{aligned}
+\]
+and
+\[
+\begin{aligned}
+\pi_R((r,s)(r',s'))
+&=rr'\\
+&=\pi_R(r,s)\pi_R(r',s').
+\end{aligned}
+\]
+
+Also,
+\[
+\pi_R(1_R,1_S)=1_R.
+\]
+
+Surjectivity follows because every \(r\in R\) has a preimage \((r,0_S)\).
+
+The kernels are
+\[
+\boxed{
+\begin{aligned}
+\ker\pi_R&=\{0_R\}\times S,\\
+\ker\pi_S&=R\times\{0_S\}.
+\end{aligned}
+}
+\]
+
+Neither projection is injective when the other component ring is non-zero.
+
+These maps are particularly useful when studying direct products, kernels, ideals and quotient rings.
+\end{method}
+
+\begin{method}[Embedding a Ring into a Direct Product]
+The coordinate maps
+\[
+\begin{aligned}
+i_R:R&\rightarrow R\times S,
+&
+i_R(r)&=(r,0_S),\\
+i_S:S&\rightarrow R\times S,
+&
+i_S(s)&=(0_R,s)
+\end{aligned}
+\]
+are useful for identifying the two component rings inside their direct product.
+
+They are injective ring homomorphisms with the caveat that, for non-zero component rings, they do not preserve the multiplicative identity of the full product:
+\[
+i_R(1_R)=(1_R,0_S)\neq(1_R,1_S).
+\]
+
+Thus, under the unital homomorphism convention, these are not unital homomorphisms.
+
+This distinction is important when comparing subrings with identity and unital ring homomorphisms.
+\end{method}
+
+\section{Ideals and Quotients}
+
+\subsection{Mistakes and Tips}
+
+\begin{mistake}[Ideals Are Not Necessarily Subrings]
+An ideal \(I\subseteq R\) is an additive subgroup of \(R\) satisfying the absorption property:
+\[
+r x,\ xr\in I
+\qquad
+\forall r\in R,\ x\in I.
+\]
+
+In particular, an ideal is closed under addition, subtraction and multiplication by arbitrary elements of \(R\).
+
+However, an ideal need not contain the multiplicative identity of \(R\).
+
+For example,
+\[
+2\mathbb Z\subseteq\mathbb Z
+\]
+is an ideal, but it does not contain \(1\).
+
+Therefore, an ideal is not necessarily a subring with the same multiplicative identity as the original ring.
+
+When proving that a subset is an ideal, check additive closure and absorption rather than requiring it to contain \(1_R\).
+\end{mistake}
+
+\begin{mistake}[Left, Right and Two-Sided Ideals]
+In a commutative ring, the conditions
+\[
+rx\in I,\qquad xr\in I
+\]
+are equivalent.
+
+However, in a non-commutative ring, they are distinct conditions.
+
+A left ideal requires
+\[
+rx\in I,
+\]
+whereas a right ideal requires
+\[
+xr\in I.
+\]
+
+A two-sided ideal requires both.
+
+Unless stated otherwise, when working with commutative rings, this distinction can be ignored.
+\end{mistake}
+
+\begin{mistake}[A Coset Is a Set, Not an Element]
+For an ideal \(I\subseteq R\), the coset
+\[
+a+I=\{a+x:x\in I\}
+\]
+is a subset of \(R\).
+
+It is not the element \(a\) itself.
+
+Two elements represent the same coset precisely when
+\[
+\boxed{
+a+I=b+I
+\iff
+a-b\in I.
+}
+\]
+
+Consequently, different representatives may describe exactly the same element of the quotient ring.
+
+For example, in \(\mathbb Z/5\mathbb Z\),
+\[
+2+5\mathbb Z=7+5\mathbb Z.
+\]
+
+When working in a quotient ring, calculations are performed with cosets rather than individual representatives.
+\end{mistake}
+
+\begin{mistake}[Well-Defined Operations on Cosets]
+The definitions
+\[
+(a+I)+(b+I)=(a+b)+I
+\]
+and
+\[
+(a+I)(b+I)=ab+I
+\]
+must not depend on the representatives chosen.
+
+For example, suppose
+\[
+a+I=a'+I,\qquad b+I=b'+I.
+\]
+
+Then
+\[
+a-a'\in I,\qquad b-b'\in I.
+\]
+
+For addition,
+\[
+(a+b)-(a'+b')
+=(a-a')+(b-b')\in I.
+\]
+
+For multiplication,
+\[
+ab-a'b'
+=a(b-b')+(a-a')b'\in I,
+\]
+using the absorption property of the ideal.
+
+Thus both operations are well-defined.
+
+The ideal condition is essential here: without absorption, multiplication of cosets may depend on the representatives chosen.
+\end{mistake}
+
+\begin{mistake}[Congruence Modulo an Ideal]
+Congruence modulo an ideal is defined by
+\[
+\boxed{
+a\equiv b\pmod I
+\iff
+a-b\in I.
+}
+\]
+
+It is an equivalence relation because:
+
+\begin{itemize}
+    \item Reflexivity:
+    \[
+    a-a=0_R\in I.
+    \]
+    \item Symmetry:
+    \[
+    a-b\in I\implies b-a\in I.
+    \]
+    \item Transitivity:
+    \[
+    a-b,b-c\in I
+    \implies
+    a-c=(a-b)+(b-c)\in I.
+    \]
+\end{itemize}
+
+The equivalence classes are precisely the cosets of \(I\).
+
+A particularly useful consequence is that congruences can be added and multiplied:
+\[
+\begin{aligned}
+a\equiv b\pmod I,\quad c\equiv d\pmod I
+\quad\Longrightarrow\quad
+a+c&\equiv b+d\pmod I,\\
+ac&\equiv bd\pmod I.
+\end{aligned}
+\]
+
+This is the algebraic justification for performing ordinary ring calculations modulo an ideal.
+\end{mistake}
+
+\begin{mistake}[The Quotient Ring Has a Different Zero]
+In the quotient ring \(R/I\), the additive identity is the coset
+\[
+\boxed{0_{R/I}=I=0_R+I.}
+\]
+
+More generally,
+\[
+a+I=0_{R/I}
+\iff
+a\in I.
+\]
+
+Thus, quotienting by \(I\) identifies every element of \(I\) with zero.
+
+Similarly,
+\[
+1_{R/I}=1_R+I.
+\]
+
+Do not confuse the zero element of \(R\) with the zero element of \(R/I\): the latter is an entire coset.
+\end{mistake}
+
+\begin{mistake}[The Kernel of a Homomorphism Is an Ideal]
+For a ring homomorphism
+\[
+\varphi:R\rightarrow S,
+\]
+the kernel is
+\[
+\ker\varphi
+=
+\{a\in R:\varphi(a)=0_S\}.
+\]
+
+It is always a two-sided ideal of \(R\).
+
+However, the image is not necessarily an ideal of \(S\); it is a subring of \(S\) under the unital homomorphism convention.
+
+This distinction is important when applying the First Isomorphism Theorem:
+\[
+R/\ker\varphi\cong\operatorname{Im}\varphi.
+\]
+
+The quotient is formed using an ideal in the domain, and the resulting ring is isomorphic to the image in the codomain.
+\end{mistake}
+
+\begin{mistake}[The First Isomorphism Theorem Requires a Well-Defined Map]
+The natural map in the First Isomorphism Theorem is
+\[
+\overline{\varphi}:R/\ker\varphi
+\rightarrow\operatorname{Im}\varphi,
+\qquad
+a+\ker\varphi\mapsto\varphi(a).
+\]
+
+It is not enough to write down this formula: one must establish that it is independent of the representative chosen.
+
+Suppose
+\[
+a+\ker\varphi=b+\ker\varphi.
+\]
+
+Then
+\[
+a-b\in\ker\varphi,
+\]
+so
+\[
+\varphi(a)-\varphi(b)=0_S.
+\]
+
+Hence
+\[
+\varphi(a)=\varphi(b).
+\]
+
+Therefore, the map is well-defined.
+
+This is a recurring issue whenever a function is defined on equivalence classes: different representatives must produce the same output.
+\end{mistake}
+
+\begin{mistake}[Prime and Maximal Ideals Are Proper]
+Prime and maximal ideals are, by definition, proper ideals:
+\[
+I\neq R.
+\]
+
+The whole ring \(R\) cannot be prime or maximal.
+
+For a non-zero commutative ring with identity, the zero ideal is prime precisely when \(R\) is an integral domain, and maximal precisely when \(R\) is a field.
+
+Do not forget to establish properness when proving that an ideal is prime or maximal.
+\end{mistake}
+
+\begin{mistake}[Maximal Does Not Mean Maximal Proper Element]
+An ideal \(I\) is maximal if there are no ideals strictly between \(I\) and \(R\):
+\[
+I\subseteq J\subseteq R
+\implies
+J=I\text{ or }J=R.
+\]
+
+This is a statement about containment of ideals, not about the size or number of elements in \(I\).
+
+A maximal ideal need not be the largest proper ideal; rather, it is maximal with respect to inclusion.
+
+Also, maximal ideals are always prime in commutative rings with identity, but prime ideals are not necessarily maximal.
+\end{mistake}
+
+\begin{mistake}[Prime Ideals and Zero Divisors in Quotient Rings]
+An ideal \(I\) is prime if and only if
+\[
+R/I
+\]
+is an integral domain.
+
+In particular,
+\[
+ab\in I
+\implies
+a\in I\text{ or }b\in I.
+\]
+
+This is equivalent to saying
+\[
+(a+I)(b+I)=0_{R/I}
+\implies
+a+I=0_{R/I}
+\text{ or }
+b+I=0_{R/I}.
+\]
+
+Similarly, maximality corresponds to the quotient being a field.
+
+Do not confuse these conditions:
+\[
+\begin{aligned}
+I\text{ prime}
+&\iff R/I\text{ is an integral domain},\\
+I\text{ maximal}
+&\iff R/I\text{ is a field}.
+\end{aligned}
+\]
+
+Since every field is an integral domain, every maximal ideal is prime.
+\end{mistake}
+
+
+\subsection{Methods}
+
+\begin{method}[Testing Whether a Subset Is an Ideal]
+To prove that a non-empty subset \(I\subseteq R\) is a two-sided ideal, use the following criterion:
+
+\[
+\boxed{
+\begin{aligned}
+a,b\in I&\implies a-b\in I,\\
+r\in R,\ a\in I&\implies ra,ar\in I.
+\end{aligned}
+}
+\]
+
+The first condition establishes that \(I\) is an additive subgroup, while the second establishes absorption.
+
+For a commutative ring, it is sufficient to check
+\[
+ra\in I.
+\]
+
+An alternative is to verify separately that:
+\begin{enumerate}
+    \item \(0_R\in I\).
+    \item \(a+b\in I\) whenever \(a,b\in I\).
+    \item \(-a\in I\) whenever \(a\in I\).
+    \item \(ra,ar\in I\) whenever \(r\in R\) and \(a\in I\).
+\end{enumerate}
+
+The subtraction criterion is usually more efficient because it combines additive closure and additive inverses into one condition.
+\end{method}
+
+\begin{method}[Ideals as Kernels of Homomorphisms]
+A subset \(I\subseteq R\) is a two-sided ideal if and only if it is the kernel of some ring homomorphism
+\[
+\varphi:R\rightarrow S
+\]
+for some ring \(S\).
+
+The forward direction is established using the quotient map:
+\[
+\begin{aligned}
+\pi:R&\rightarrow R/I,\\
+a&\mapsto a+I.
+\end{aligned}
+\]
+
+This is a surjective ring homomorphism, and
+\[
+\boxed{\ker\pi=I.}
+\]
+
+For the reverse direction, every ring homomorphism has a kernel that is an ideal.
+
+This gives a useful recognition principle:
+
+Whenever a subset is presented as the kernel of a ring homomorphism, it is automatically an ideal.
+
+Conversely, when asked to show that an ideal is a kernel, use the natural quotient map.
+\end{method}
+
+\begin{method}[Working with Cosets and Congruences]
+For an ideal \(I\subseteq R\), use
+\[
+a\equiv b\pmod I
+\iff
+a-b\in I.
+\]
+
+The corresponding coset is
+\[
+a+I=\{a+i:i\in I\}.
+\]
+
+The following equivalences are particularly useful:
+\[
+\boxed{
+\begin{aligned}
+a+I=b+I
+&\iff a-b\in I,\\
+a+I=I
+&\iff a\in I,\\
+a+I=b+I
+&\iff a\equiv b\pmod I.
+\end{aligned}
+}
+\]
+
+To simplify an expression modulo \(I\), replace elements by congruent representatives and use
+\[
+\begin{aligned}
+a\equiv b\pmod I,\quad c\equiv d\pmod I
+&\implies a+c\equiv b+d\pmod I,\\
+ac&\equiv bd\pmod I.
+\end{aligned}
+\]
+
+This is particularly useful when calculating in quotient rings or proving that two cosets are equal.
+\end{method}
+
+\begin{method}[Proving Cosets Form a Partition]
+The cosets of an ideal \(I\) partition \(R\).
+
+To establish this, use the equivalence relation
+\[
+a\sim b
+\iff
+a-b\in I.
+\]
+
+Since \(I\) is an ideal, it contains zero, is closed under negatives and is closed under addition.
+
+Consequently, the relation is:
+
+\begin{itemize}
+    \item Reflexive: \(a-a=0\in I\).
+    \item Symmetric: if \(a-b\in I\), then \(b-a\in I\).
+    \item Transitive: if \(a-b,b-c\in I\), then
+    \[
+    a-c=(a-b)+(b-c)\in I.
+    \]
+\end{itemize}
+
+Therefore, it is an equivalence relation.
+
+Its equivalence classes are exactly the cosets \(a+I\).
+
+Hence every element of \(R\) belongs to exactly one distinct coset, and any two cosets are either equal or disjoint.
+\end{method}
+
+\begin{method}[Constructing a Quotient Ring]
+Given a ring \(R\) and an ideal \(I\), define
+\[
+R/I=\{a+I:a\in R\}.
+\]
+
+The operations are
+\[
+\boxed{
+\begin{aligned}
+(a+I)+(b+I)&=(a+b)+I,\\
+(a+I)(b+I)&=ab+I.
+\end{aligned}
+}
+\]
+
+The additive identity and multiplicative identity are
+\[
+\begin{aligned}
+0_{R/I}&=0_R+I=I,\\
+1_{R/I}&=1_R+I.
+\end{aligned}
+\]
+
+The additive inverse is
+\[
+-(a+I)=(-a)+I.
+\]
+
+To prove that these operations are well-defined, suppose
+\[
+a+I=a'+I,\qquad b+I=b'+I.
+\]
+
+Then
+\[
+a-a',b-b'\in I.
+\]
+
+For addition,
+\[
+(a+b)-(a'+b')
+=(a-a')+(b-b')\in I.
+\]
+
+For multiplication,
+\[
+ab-a'b'
+=a(b-b')+(a-a')b'\in I.
+\]
+
+Thus the operations do not depend on the representatives chosen.
+
+The quotient ring identifies all elements differing by an element of \(I\), with the entire ideal becoming the zero element.
+\end{method}
+
+\begin{method}[The Quotient Map]
+For an ideal \(I\subseteq R\), define the quotient map
+\[
+\boxed{
+\begin{aligned}
+\pi:R&\rightarrow R/I,\\
+a&\mapsto a+I.
+\end{aligned}
+}
+\]
+
+This map is always a surjective ring homomorphism.
+
+Its kernel is
+\[
+\begin{aligned}
+\ker\pi
+&=\{a\in R:\pi(a)=I\}\\
+&=\{a\in R:a+I=I\}\\
+&=I.
+\end{aligned}
+\]
+
+Therefore,
+\[
+\boxed{\ker\pi=I.}
+\]
+
+This is the canonical example of a homomorphism whose kernel is a prescribed ideal.
+
+Whenever a quotient ring appears, immediately identify its quotient map, kernel and image.
+\end{method}
+
+\begin{method}[Applying the First Isomorphism Theorem]
+Let
+\[
+\varphi:R\rightarrow S
+\]
+be a ring homomorphism.
+
+The First Isomorphism Theorem states
+\[
+\boxed{
+R/\ker\varphi\cong\operatorname{Im}\varphi.
+}
+\]
+
+The natural isomorphism is
+\[
+\begin{aligned}
+\overline{\varphi}:
+R/\ker\varphi&\rightarrow\operatorname{Im}\varphi,\\
+a+\ker\varphi&\mapsto\varphi(a).
+\end{aligned}
+\]
+
+To prove this theorem in an application:
+
+\begin{enumerate}
+    \item Calculate the kernel of \(\varphi\).
+    \item Calculate or identify its image.
+    \item Construct the induced map on cosets.
+    \item Check well-definedness:
+    \[
+    a+\ker\varphi=b+\ker\varphi
+    \implies
+    \varphi(a)=\varphi(b).
+    \]
+    \item Verify that it preserves addition and multiplication.
+    \item Establish injectivity and surjectivity.
+\end{enumerate}
+
+Injectivity follows from the kernel calculation, and surjectivity follows because the codomain is defined to be \(\operatorname{Im}\varphi\).
+
+In many exercises, once the kernel and image have been calculated, the isomorphism follows immediately.
+
+The theorem is particularly useful for identifying complicated quotient rings with familiar rings.
+\end{method}
+
+\begin{method}[Showing an Ideal Is Prime]
+Let \(R\) be a commutative ring with identity and \(I\) a proper ideal.
+
+To establish that \(I\) is prime, use either of two equivalent approaches.
+
+\textbf{Approach 1: Directly from the definition}
+
+Show that
+\[
+ab\in I
+\implies
+a\in I\text{ or }b\in I.
+\]
+
+Equivalently, prove that whenever neither \(a\) nor \(b\) belongs to \(I\), their product does not belong to \(I\).
+
+\textbf{Approach 2: Use the quotient ring}
+
+Show that
+\[
+R/I
+\]
+is an integral domain.
+
+Indeed,
+\[
+\begin{aligned}
+I\text{ prime}
+&\iff
+(a+I)(b+I)=I\\
+&\qquad\implies a+I=I
+\text{ or }b+I=I\\
+&\iff
+R/I\text{ has no non-zero zero divisors}.
+\end{aligned}
+\]
+
+The quotient approach is particularly useful when the elements and operations of \(R/I\) are easy to describe.
+\end{method}
+
+\begin{method}[Showing an Ideal Is Maximal]
+Let \(R\) be a commutative ring with identity and \(I\) a proper ideal.
+
+To establish that \(I\) is maximal, use either of the following approaches.
+
+\textbf{Approach 1: Ideal containment}
+
+Show that for every ideal \(J\),
+\[
+I\subseteq J\subseteq R
+\implies
+J=I\text{ or }J=R.
+\]
+
+\textbf{Approach 2: Use the quotient ring}
+
+Show that
+\[
+\boxed{R/I\text{ is a field}.}
+\]
+
+The equivalence follows from the correspondence between ideals of \(R\) containing \(I\) and ideals of \(R/I\).
+
+A field has only two ideals:
+\[
+\{0\}\quad\text{and}\quad R/I.
+\]
+
+Thus, \(I\) is maximal precisely when the quotient has no non-trivial proper ideals.
+
+The quotient approach is often considerably easier than examining every ideal containing \(I\).
+\end{method}
+
+\begin{method}[Using Maximality to Prove Primality]
+For a commutative ring \(R\) with identity, every maximal ideal is prime.
+
+One useful proof uses the quotient characterisation:
+\[
+I\text{ maximal}
+\implies
+R/I\text{ is a field}.
+\]
+
+Since every field is an integral domain,
+\[
+R/I\text{ is an integral domain}.
+\]
+
+Therefore,
+\[
+\boxed{
+I\text{ maximal}\implies I\text{ prime}.
+}
+\]
+
+An alternative direct argument is to suppose
+\[
+ab\in I,\qquad a\notin I.
+\]
+
+Consider the ideal
+\[
+I+(a)=\{i+ra:i\in I,\ r\in R\}.
+\]
+
+Since \(a\notin I\), this ideal strictly contains \(I\). By maximality,
+\[
+I+(a)=R.
+\]
+
+Hence there exist \(i\in I\) and \(r\in R\) such that
+\[
+1=i+ra.
+\]
+
+Multiplying by \(b\),
+\[
+b=ib+rab.
+\]
+
+Both terms on the right belong to \(I\), since \(I\) is an ideal and \(ab\in I\).
+
+Therefore \(b\in I\), proving primality.
+\end{method}
+
+\begin{method}[Recognising Prime and Maximal Ideals in Familiar Rings]
+For a commutative ring \(R\) with identity and a proper ideal \(I\), use the quotient characterisations:
+\[
+\boxed{
+\begin{aligned}
+I\text{ prime}
+&\iff R/I\text{ is an integral domain},\\
+I\text{ maximal}
+&\iff R/I\text{ is a field}.
+\end{aligned}
+}
+\]
+
+For example, consider ideals of \(\mathbb Z\).
+
+Every ideal of \(\mathbb Z\) has the form
+\[
+n\mathbb Z
+\]
+for some \(n\geq 0\).
+
+For \(n\geq 1\),
+\[
+\mathbb Z/n\mathbb Z
+\]
+is an integral domain if and only if \(n\) is prime.
+
+Furthermore, it is a field if and only if \(n\) is prime.
+
+Consequently,
+\[
+\boxed{
+n\mathbb Z\text{ is prime}
+\iff
+n\mathbb Z\text{ is maximal}
+\iff
+n\text{ is prime}.
+}
+\]
+
+The zero ideal is also prime in \(\mathbb Z\), since \(\mathbb Z\) is an integral domain, but it is not maximal because \(\mathbb Z\) is not a field.
+
+This illustrates that prime ideals need not be maximal.
+\end{method}

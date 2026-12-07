@@ -1,0 +1,185 @@
+\section{Definition and Examples}
+
+\begin{definition}[Group Homomorphism]
+
+Let \(G\) and \(H\) be groups. A homomorphism \(\varphi: G \rightarrow H\) is a map such that
+
+\[
+\varphi(x y)=\varphi(x) \varphi(y), \quad \text { for all } x, y \in G .
+\]
+
+
+A homomorphism is called an isomorphism if it is bijective. We write \(G \cong H\) if the groups are isomorphic.
+  
+\end{definition}
+
+\begin{remark}
+  We note here that we are using the binary operation from \(G\) on the LHS and the binary operation for \(H\) on the RHS.
+\end{remark}
+
+\begin{example}\emph{}
+  
+\begin{itemize}\item[-] Any group of order two has to be isomorphic to \(\mathbb{Z} / 2\). To see this, take a group \(\{e, x\}\), where \(e\) is the identity element and \(e \neq x\). Define a map \(e \mapsto \overline{0}\) and \(x \mapsto \overline{1}\). Then it is easy to see that this is an isomorphism \(\{e, x\} \cong \mathbb{Z} / 2\).
+\item[-] Similarly, any group of order three is isomorphic to \(\mathbb{Z} / 3\). Take a group \(\{e, x, y\}\) of order three. Then \(x y=e\) because if \(x y=x\), we would have \(y=e\) and if \(x y=y\), then \(x=e\) (which is impossible since \(e, x, y\) are distinct). Furthermore, if \(x^2=e\), then \(x^2 y=y\), so \(x(x y)=x e=x=y\), which is a contradiction. Thus, \(x^2=y\), and similarly \(y^2=x\). Define a map \(\varphi:\{e, x, y\} \rightarrow \mathbb{Z} / 3\) by
+
+\[
+e \longmapsto \overline{0}, \quad x \longmapsto \overline{1}, \quad y \longmapsto \overline{2} .
+\]
+
+Then it is easy to check that this is a homomorphism, and thus an isomorphism, for example
+
+\[
+\varphi(x y)=\varphi(e)=\overline{0}=\overline{1}+\overline{2}=\varphi(x)+\varphi(y) .
+\]
+
+\item[-] We can relate the non-abelian group \(D_n\) to the abelian group \(\mathbb{Z} / 2\) by defining a homomorphism
+
+\[
+\varphi: D_n \longrightarrow \mathbb{Z} / 2, \quad \varphi\left(r^i s^j\right)=\bar{j} \quad(\bmod 2) .
+\]
+
+Warning: Here \(D_n\) is written multiplicatively, and \(\mathbb{Z} / 2\) is (as usual) written additively, so the condition on \(\varphi\) to be a homomorphism is
+
+\[
+\varphi(x y)=\varphi(x)+\varphi(y) .
+\]
+
+To see that it is a homomorphism, check:
+
+\[
+\begin{aligned}
+\varphi\left(r^a s^b \cdot r^c s^d\right) & =\varphi\left(r^a\left(s^b r^c s^b\right) s^b s^d\right)=\varphi\left(r^{a-c} s^{b+d}\right)=\overline{b+d} \\
+\varphi\left(r^a s^b\right) \varphi\left(r^c s^d\right) & =\bar{b}+\bar{d}=\overline{b+d} .
+\end{aligned}
+\]
+
+\item[-] We have a homomorphism
+
+\[
+\varphi: \mathbb{Z} / 6 \longrightarrow S_3, \quad \varphi(\bar{a})=(123)^a .
+\]
+
+To prove this, first we need to check that \(\varphi\) is well-defined, that is, that if \(\bar{a}=\bar{b}\), then \(\varphi(\bar{a})=\varphi(\bar{b})\). But if \(\bar{a}=\bar{b}\), then \(a-b=6 m\), for some \(m \in \mathbb{Z}\), so
+
+\[
+\varphi(\bar{a})=(123)^a=(123)^{b+6 m}=(123)^b\left((123)^3\right)^{2 m}=(123)^b=\varphi(\bar{b}),
+\]
+
+since a 3-cycle has order 3. To show that \(\varphi\) is a homomorphism, we check:
+
+\[
+\varphi(\bar{a}+\bar{b})=(123)^{a+b}=(123)^a(123)^b=\varphi(\bar{a}) \varphi(\bar{b}) .
+\]
+\end{itemize}
+\end{example}
+
+\begin{definition}[Kernel and Image]
+Let \(\varphi: G \rightarrow H\) be a homomorphism of groups (written multiplicatively). Then the kernel is
+
+\[
+\operatorname{ker} \varphi=\{g \in G \mid \varphi(g)=e\},
+\]
+
+and the image is
+
+\[
+\operatorname{Im} \varphi=\{h \in H \mid \exists g \in G, \varphi(g)=h\} .
+\]
+\end{definition}
+
+
+
+\section{Normal Subgroups, quotients and the FIT}
+
+We aim to produce an equivalent structure to a quotient ring within groups. Let \(\frac{G}{H}\) be the quotient for some group \(G\) with subgroup \(H\). Its elements are left cosets \(gH\) for \(g \in G\). We define performing the group operation as:
+
+\[
+(g H) \cdot\left(g^{\prime} H\right)=g g^{\prime} H .
+\]
+
+But since \(g H=g h H\), and \(g^{\prime} H=g^{\prime} h^{\prime} H\), for any \(h, h^{\prime} \in H\), we must demand that
+
+\[
+g h g^{\prime} h^{\prime} H=g g^{\prime} H,
+\]
+
+and this is equivalent to:
+
+\[
+\left(g^{\prime}\right)^{-1} h g^{\prime} \in H,
+\]
+
+for all \(g^{\prime} \in G, h \in H\). We arrive at the same condition if we use right cosets instead.
+
+\begin{definition}[Normal Subgroup]
+The subgroup \(H \subseteq G\) is said to be normal (in \(G\) ) if for every \(g \in G\) and \(h \in H\), we have
+
+\[
+g^{-1} h g \in H .
+\]
+
+
+Notation: \(H \triangleleft G\).
+\end{definition}
+
+\begin{remark}
+  If a group is abelian then any subgroup is normal
+\end{remark}
+
+\begin{definition}[Quotient Group]
+  Definition 6.6. Let \(N\) be a normal subgroup of a group \(G\). The quotient group \(G / N\) is the group
+
+\[
+G / N:=\{g N \mid g \in G\}
+\]
+
+with the operation \((g N)\left(g^{\prime} N\right)=g g^{\prime} N\). The identity in \(G / N\) is \(e \cdot N=N\) and \((g N)^{-1}=g^{-1} N\).
+
+19
+
+Just like for rings modulo ideals, we have a canonical surjective homomorphism
+
+\[
+G \longrightarrow G / N, \quad g \longmapsto g N
+\]
+
+whose kernel is exactly \(N\). Just like ideals are kernels, we thus deduce that normal subgroups are kernels.
+\end{definition}
+
+\begin{lemma}
+Let \(\varphi: G \rightarrow H\) be a homomorphism of groups. Then \(\operatorname{ker} \varphi\) is normal in \(G\). Conversely, if \(N\) is a normal subgroup of \(G\), then \(N\) is the kernel of a homomorphism.
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\begin{lemma}
+Let \(G\) be a finite group and \(N\) a normal subgroup. Then
+
+\[
+|G / N|=\frac{|G|}{|N|} .
+\]
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\begin{theorem}[First Isomorphism Theorem for Groups]
+Let \(\varphi: G \rightarrow H\) be a group homomorphism. Then
+
+\[
+G / \operatorname{ker} \varphi \cong \operatorname{Im} \varphi .
+\]
+\end{theorem}
+
+

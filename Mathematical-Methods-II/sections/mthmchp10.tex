@@ -1,0 +1,551 @@
+
+\section{A General Linear PDE Model}
+
+We consider a general class of linear evolution equations of the form
+
+\[
+\boxed{
+\frac{\partial u}{\partial t}=Lu+h(x,t)
+}
+\]
+
+where \(u(x,t)\) is a scalar function defined on \(x\in[a,b]\), \(t>0\).
+
+There are three main ingredients: the spatial operator, the forcing term and the associated boundary and initial conditions.
+
+\subsection{The Operator}
+
+\begin{definition}[Linear Operator]
+An operator \(L\) is linear if, for arbitrary functions \(u_1,u_2\) and constants \(a,b\),
+
+\[
+\boxed{
+L[au_1+bu_2]=aLu_1+bLu_2.
+}
+\]
+
+In this model, \(L\) acts only on the spatial variable \(x\), with any derivatives taken with respect to \(x\). It can describe processes such as diffusion, transport and production or loss of the quantity \(u\).
+\end{definition}
+
+\subsection{The Source / Forcing Term}
+
+\begin{definition}[Forcing Term]
+The function \(h(x,t)\), also called the forcing term, represents an external contribution to the evolution of \(u\).
+
+It does not depend on the value of \(u\) itself and therefore describes an additional rate of production or loss:
+
+\[
+u_t=Lu+h(x,t).
+\]
+\end{definition}
+
+\begin{definition}[Homogeneous and Inhomogeneous Evolution Equations]
+An evolution equation is:
+\begin{itemize}
+    \item \textbf{Homogeneous} if \(h(x,t)=0\).
+    \item \textbf{Inhomogeneous} if \(h(x,t)\neq0\).
+\end{itemize}
+
+This distinction concerns the forcing term and is independent of whether the initial or boundary conditions are homogeneous.
+\end{definition}
+
+\begin{remark}
+By linearity, if \(u_p\) is a particular solution of the inhomogeneous equation and \(u_h\) solves the corresponding homogeneous equation, then
+
+\[
+\boxed{u=u_p+u_h}
+\]
+
+also solves the inhomogeneous differential equation.
+
+To preserve specified initial and boundary conditions, the added homogeneous solution must satisfy the corresponding homogeneous data.
+\end{remark}
+
+\subsection{Boundary and Initial Conditions}
+
+\begin{definition}[Boundary Conditions]
+For a spatial differential operator of order \(p\), we generally require \(p\) boundary conditions to specify the problem.
+
+These can be written abstractly as
+
+\[
+\boxed{
+BC_i[u]=\gamma_i(t),
+\qquad i=1,\ldots,p,
+}
+\]
+
+where \(BC_i\) are linear boundary operators acting on \(u\) and its spatial derivatives at \(x=a,b\).
+\end{definition}
+
+\begin{definition}[Initial Condition]
+An evolution equation also requires an initial condition specifying the state of the system at \(t=0\):
+
+\[
+\boxed{
+u(x,0)=g(x).
+}
+\]
+\end{definition}
+
+
+\section{Solving the Model by Eigenfunction Expansion}
+
+\begin{method}[Eigenfunction Expansion Method]
+To solve
+
+\[
+u_t=Lu+h(x,t),
+\]
+
+we proceed as follows:
+
+\begin{enumerate}
+    \item Find the spatial eigenfunctions of \(L\) satisfying the required boundary conditions.
+    \item Expand both the solution and forcing term in these eigenfunctions.
+    \item Substitute the expansions into the PDE and use the eigenvalue relation to obtain ODEs for the modal coefficients.
+\end{enumerate}
+\end{method}
+
+\begin{meth}[Deriving the Modal Equations]
+Consider the problem
+
+\[
+u_t=Lu+h(x,t)
+\]
+
+with homogeneous boundary conditions
+
+\[
+BC_i[y_n]=0,
+\qquad i=1,\ldots,p.
+\]
+
+Suppose the spatial eigenfunctions satisfy
+
+\[
+\boxed{
+Ly_n=-\lambda_n y_n.
+}
+\]
+
+Expand the solution and forcing term as
+
+\[
+u(x,t)=\sum_n c_n(t)y_n(x),
+\]
+
+\[
+h(x,t)=\sum_n h_n(t)y_n(x).
+\]
+
+Substituting into the PDE,
+
+\[
+\begin{aligned}
+u_t&=Lu+h,\\
+\sum_n c_n'(t)y_n
+&=\sum_n c_n(t)Ly_n+\sum_n h_n(t)y_n,\\
+\sum_n c_n'(t)y_n
+&=\sum_n\left(-\lambda_n c_n(t)+h_n(t)\right)y_n.
+\end{aligned}
+\]
+
+By linear independence of the eigenfunctions, each modal coefficient satisfies
+
+\[
+\boxed{
+c_n'(t)+\lambda_n c_n(t)=h_n(t).
+}
+\]
+
+This is a first-order linear ODE for each mode.
+\end{meth}
+
+\begin{method}[Solving the Modal ODE]
+Using the integrating factor \(e^{\lambda_n t}\),
+
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}
+\left(e^{\lambda_n t}c_n(t)\right)
+=e^{\lambda_n t}h_n(t).
+\]
+
+Integrating from \(0\) to \(t\),
+
+\[
+e^{\lambda_n t}c_n(t)-c_n(0)
+=
+\int_0^t e^{\lambda_n t'}h_n(t')\,\mathrm{d}t'.
+\]
+
+Hence,
+
+\[
+\boxed{
+c_n(t)=e^{-\lambda_n t}
+\left[
+c_n(0)+
+\int_0^t e^{\lambda_n t'}h_n(t')\,\mathrm{d}t'
+\right].
+}
+\]
+
+The initial coefficients are determined by expanding \(g(x)\) in the eigenfunction basis:
+
+\[
+g(x)=\sum_n c_n(0)y_n(x).
+\]
+
+For a self-adjoint problem,
+
+\[
+\boxed{
+c_n(0)=
+\frac{\langle g,y_n\rangle_r}
+{\langle y_n,y_n\rangle_r}.
+}
+\]
+\end{method}
+
+
+\section{Steady States: Recovering \(Lu=f\)}
+
+\begin{definition}[Steady State Solution]
+A steady state is a time-independent solution of the evolution equation. Thus,
+
+\[
+u_t=0.
+\]
+
+For
+
+\[
+u_t=Lu+h(x),
+\]
+
+the steady state satisfies
+
+\[
+Lu+h(x)=0,
+\]
+
+or equivalently,
+
+\[
+\boxed{
+Lu=f(x),\qquad f=-h.
+}
+\]
+\end{definition}
+
+\begin{remark}
+The inhomogeneous boundary-value problem studied previously,
+
+\[
+Lu=f,
+\]
+
+is therefore precisely the equation governing the steady state of the evolution PDE.
+\end{remark}
+
+\begin{remark}[Time-Dependent Solutions]
+For time-dependent solutions, we use the same spatial eigenfunctions but allow their amplitudes to vary with time:
+
+\[
+u(x,t)=\sum_n c_n(t)y_n(x).
+\]
+
+The spatial eigenvalue problem is unchanged. The difference is that the modal coefficients now satisfy ODEs rather than algebraic equations.
+\end{remark}
+
+
+\section{Extending the Model}
+
+\begin{remark}
+The prototype equation
+
+\[
+u_t=Lu+h
+\]
+
+uses a first-order time derivative and a one-dimensional spatial operator. The eigenfunction method can be extended by changing either of these features.
+
+The spatial eigenfunctions remain the organising basis; what changes is the equation satisfied by each modal amplitude.
+\end{remark}
+
+\subsection{Changing the Time Operator}
+
+\begin{example}[Second-Order Time Derivative]
+Consider the wave-type equation
+
+\[
+\boxed{
+\frac{\partial^2u}{\partial t^2}=Lu+h(x,t).
+}
+\]
+
+Since the equation is now second-order in time, two initial conditions are required:
+
+\[
+u(x,0)=g_1(x),
+\qquad
+u_t(x,0)=g_2(x).
+\]
+
+Proceeding as before, assume
+
+\[
+u(x,t)=\sum_n c_n(t)y_n(x),
+\qquad
+Ly_n=-\lambda_n y_n.
+\]
+
+Expand the forcing term as
+
+\[
+h(x,t)=\sum_n h_n(t)y_n(x).
+\]
+
+Substituting into the PDE gives
+
+\[
+\sum_n c_n''(t)y_n
+=
+\sum_n\left(-\lambda_n c_n(t)+h_n(t)\right)y_n.
+\]
+
+Therefore, each modal coefficient satisfies
+
+\[
+\boxed{
+c_n''(t)+\lambda_n c_n(t)=h_n(t).
+}
+\]
+
+For the homogeneous equation \(h_n=0\), the solution depends on the sign of \(\lambda_n\):
+
+\[
+\begin{cases}
+c_{nh}(t)=a_{1n}\sin(\sqrt{\lambda_n}t)
++a_{2n}\cos(\sqrt{\lambda_n}t),
+&\lambda_n>0,\\[6pt]
+c_{nh}(t)=a_{1n}t+a_{2n},
+&\lambda_n=0,\\[6pt]
+c_{nh}(t)=a_{1n}e^{\sqrt{-\lambda_n}t}
++a_{2n}e^{-\sqrt{-\lambda_n}t},
+&\lambda_n<0.
+\end{cases}
+\]
+
+The constants are determined by the two initial conditions.
+\end{example}
+
+\begin{method}[Generalising the Time Operator]
+More generally, consider an equation with a linear time-dependent operator \(L_t\):
+
+\[
+L_tu=Lu+h(x,t).
+\]
+
+Using the eigenfunction expansion
+
+\[
+u(x,t)=\sum_n c_n(t)y_n(x),
+\qquad
+Ly_n=-\lambda_n y_n,
+\]
+
+gives
+
+\[
+L_tc_n+\lambda_n c_n=h_n(t).
+\]
+
+Defining the modal time operator
+
+\[
+M_n=L_t+\lambda_n I,
+\]
+
+we obtain
+
+\[
+\boxed{
+M_nc_n=h_n(t).
+}
+\]
+
+Thus, changing the time operator changes the modal ODE, while the spatial eigenfunction strategy remains the same.
+\end{method}
+
+\begin{remark}[Initial-Value and Boundary-Value Problems in Time]
+In typical evolution problems, all required data are prescribed at the initial time. This gives an initial-value problem (IVP).
+
+For linear ODEs with suitably continuous coefficients, the corresponding IVP has a unique solution under the usual existence and uniqueness hypotheses.
+
+Alternatively, we could prescribe conditions at two different times. For the second-order example, this might take the form
+
+\[
+u(x,0)=g_0(x),
+\qquad
+u(x,t_1)=g_1(x).
+\]
+
+This is a boundary-value problem in time. Unlike an IVP, a solution is not guaranteed to exist for arbitrary prescribed data. Compatibility conditions, potentially involving the same Fredholm machinery studied previously, may be required.
+\end{remark}
+
+\begin{remark}
+The equations
+
+\[
+Lu(x)=f(x),
+\qquad
+L_tu(t)=f(t)
+\]
+
+are mathematically similar. The practical distinction comes from the types of questions we ask:
+
+\begin{itemize}
+    \item \textbf{In time:} How will the system evolve from its current state? This naturally gives an initial-value problem.
+    \item \textbf{In space:} What behaviour should the solution satisfy at the boundary? This naturally gives a boundary-value problem.
+\end{itemize}
+\end{remark}
+
+\subsection{Higher-Dimensional Spatial Problems}
+
+\begin{remark}
+The theory of adjoints, self-adjointness, orthogonality and the Fredholm alternative extends naturally to spatial operators on domains \(\mathcal{D}\subset\mathbb{R}^m\).
+
+For the PDE
+
+\[
+\frac{\partial u}{\partial t}
+=
+Lu+h(\mathbf{x},t),
+\]
+
+we seek an expansion of the form
+
+\[
+\boxed{
+u(\mathbf{x},t)
+=
+\sum_{\mathbf{n}}
+c_{\mathbf{n}}(t)y_{\mathbf{n}}(\mathbf{x}).
+}
+\]
+
+The spatial eigenfunctions satisfy
+
+\[
+Ly_{\mathbf{n}}
+=
+-\lambda_{\mathbf{n}}y_{\mathbf{n}},
+\]
+
+together with the required spatial boundary conditions.
+
+The procedure is formally identical to the one-dimensional case. The main practical difficulty is finding the spatial eigenfunctions explicitly. For simple separable geometries, this is often possible.
+\end{remark}
+
+
+\section{Where the Analytic Method Reaches Its Limits}
+
+\begin{remark}
+For complicated spatial geometries, the eigenvalue problem may no longer separate into simple one-dimensional problems.
+
+The eigenfunction method remains valid in principle, but finding the eigenfunctions analytically can become the main difficulty.
+
+Broadly,
+
+\[
+\boxed{
+\text{Simple geometry}
++
+\text{Suitable operator}
+\Longrightarrow
+\text{Explicit spatial modes}
+}
+\]
+
+More complicated geometries generally require alternative analytical or numerical techniques.
+\end{remark}
+
+\begin{remark}
+This motivates the use of Green's functions and other methods for solving differential equations.
+\end{remark}
+
+
+\section{Beyond Linear PDEs}
+
+\begin{remark}
+Most nonlinear PDEs must be treated numerically, since analytic solutions are rarely available.
+
+However, spatial mode expansions remain useful. The key difference is that nonlinear terms generally couple the modes together, so their amplitudes no longer evolve independently.
+\end{remark}
+
+\subsection{Why Linear Eigen-Decompositions Still Matter}
+
+\begin{enumerate}
+    \item \textbf{Efficient representation of structure}
+
+    Eigenfunctions of linear operators, such as the Laplacian, reflect the geometry and boundary conditions of the problem.
+
+    For sufficiently smooth or coherent solutions, an expansion in a suitable basis can concentrate much of the important physical behaviour into relatively few modes. This produces a more compact numerical representation.
+
+    \item \textbf{Mode coupling}
+
+    In nonlinear PDEs, such as the Navier--Stokes or reaction-diffusion equations, nonlinear terms introduce interactions between modes.
+
+    Energy or information can be transferred between eigenmodes. Expressing the solution in an eigenbasis makes these interactions explicit, helping to analyse turbulence, pattern formation and instability growth.
+
+    \item \textbf{Stability and time integration}
+
+    The linear part of a PDE often determines much of its stability behaviour.
+
+    After projection or spatial discretisation, the linear part can often be treated exactly or accurately in time, while the nonlinear terms are handled separately. This is closely related to operator splitting and exponential integrators.
+
+    \item \textbf{Error control and convergence}
+
+    Orthogonal spectral bases allow us to study how much information is retained when an expansion is truncated after \(N\) modes.
+
+    For sufficiently smooth problems, spectral approximations can converge extremely rapidly.
+
+    \item \textbf{Analytical and diagnostic value}
+
+    Decomposing numerical or experimental solutions into eigenmodes helps identify dominant spatial scales, symmetry breaking and coherent structures.
+\end{enumerate}
+
+\subsection{Spectral and Modal Methods in Practice}
+
+\begin{remark}
+Modern spectral and pseudo-spectral methods, including Fourier-Galerkin and Chebyshev-Tau schemes, project PDEs onto a finite-dimensional system for the modal coefficients.
+
+A typical modal system has the form
+
+\[
+\boxed{
+\frac{\mathrm{d}a_n}{\mathrm{d}t}
+=
+-\lambda_n a_n
++
+\text{nonlinear couplings}(a_1,a_2,\ldots).
+}
+\]
+
+The linear dynamics are represented through the eigenvalues \(\lambda_n\), while the nonlinear terms describe interactions between modes.
+\end{remark}
+
+\begin{remark}
+Common spectral basis functions include:
+
+\begin{itemize}
+    \item Fourier functions;
+    \item Legendre polynomials;
+    \item Chebyshev polynomials;
+    \item Spherical harmonics.
+\end{itemize}
+
+These are often derived from eigenfunctions of linear differential operators, particularly the Laplacian and Helmholtz operators under appropriate boundary conditions.
+\end{remark}

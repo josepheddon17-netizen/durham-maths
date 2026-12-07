@@ -1,0 +1,91 @@
+\section{Definition and Examples}
+
+Before we begin, we should refer to the definition of a \emph{Group} that we saw last year:
+
+\begin{definition}[Group]
+  Definition 1.1. A group \(G\) is a set together with a binary operation \(*\) (i.e., a map \(G \times G \rightarrow G\), \((g, h) \mapsto g * h)\) such that
+\begin{itemize}
+\item[(1)] (Associativity) We have \((g * f) * h=g *(f * h)\), for all \(g, f, h \in G\).
+\item[(2)] (Existence of identity) There exists an identity element \(e \in G\) (sometimes also denoted 1 , or 0 if \(G\) is written additively), such that \(e * g=g * e=g\), for all \(g \in G\).
+\item[(3)] (Existence of inverses) For every \(g \in G\) there exists an element \(h \in G\) such that \(g * h=h * g=e\) (we write \(h=g^{-1}\) and call \(h\) the inverse of \(g\) ).
+\end{itemize}
+
+Sometimes we write \((G, *)\) instead of just \(G\), to emphasise that a group consists of a set together with a binary operation.
+\end{definition}
+
+If the group is commutative with respect to the operation, we call it abelian:
+
+\begin{definition}[Abelian Group]
+A group \(G\) is called abelian if the operation * is commutative, i.e.
+
+\[
+g * h=h * g
+\]
+
+for any \(g, h \in G\).
+\end{definition}
+
+\begin{remark}
+  Closure is a property that is guaranteed when \(*\) is a binary operation. That is because $*$ is closed by definition.
+\end{remark}  
+
+\begin{example}
+  We note a few examples of groups:
+
+  
+\begin{itemize}\item[-] (The finite cyclic groups): \(\mathbb{Z} / \boldsymbol{n}\) under addition. Here \(*=+\) and \(\overline{\mathbf{0}}\) is the identity. These are abelian.
+\item[-] (The infinite cyclic group): \(\mathbb{Z}\) under addition. Again, \(*=+\) and \(\overline{0}\) is the identity. \(\mathbb{Z}\) is also abelian.
+\item[-] Real numbers \(\mathbb{R}\) under addition form an abelian group. Similarly, \(\mathbb{Q}\) and \(\mathbb{C}\) (or any other field) under addition are also abelian groups. Note that natural numbers do not form a group.
+\item[-] \(\mathbb{R}^{\boldsymbol{n}}\) (or any other vector space) under addition is an abelian group.
+\item[-] The groups of units
+
+\[
+(\mathbb{Z} / n)^{\times}=\{\bar{a} \in \mathbb{Z} / n \mid \operatorname{gcd}(a, n)=1\} .
+\]
+
+under multiplication. Here \(*=\cdot\) and \(\overline{1}\) is the identity. These are abelian.
+\item[-] \(\mathbb{R}^{\times}=\mathbb{R} \backslash 0\) under multiplication is a group. One can replace \(\mathbb{R}\) with any other field.
+\end{itemize}
+\end{example} 
+
+\section{Groups of Symmetries}
+
+Symmetries are particularly relevant when investigating groups; groups appear as symmetries as either physical objects or mathematical objects. When referring to a symmetry mathematically, we are talking about a transformation that carries an object into itself.
+
+Geometric situations may place natural restrictions onto transformations, such as being isometries (preserving length). This is natural as physical transformations will conserve the length of the object in questions. Consider the hydrogen molecule, it has the following isometric symmetries:
+
+\begin{itemize}
+  \item Any rotation along its axis
+  \item Rotation by $\pi$ about an axis perpendicular to the long axis, and passing through $M$ (which lies midway between the atoms). This can also be seen as a reflection
+  \item Any combination of the above
+\end{itemize}
+
+Using this example, we can note three important properties of these collections of symmetries:
+
+
+\begin{itemize}
+
+  \item[-] Composing two symmetries, that is, applying one followed by another, is again a symmetry.
+\item[-] There is an identity symmetry
+\item[-] Every symmetry has an inverse ("do the opposite").
+\end{itemize}
+
+\textbf{Conclusion}
+
+\begin{definition}[Symmetry]
+  A \emph{symmetry} is a transformation of an object \(X\) into itself, that is, a bijective map \(f: X \rightarrow X\) which preserves the structure of \(X\) (what this means depends on the nature of \(X\) ). Moreover, there exists an identity symmetry Id which does not change \(X\) at all; we can compose two symmetries \(f\) and \(g\) :
+
+\[
+f \circ g: X \xrightarrow{g} X \xrightarrow{f} X ;
+\]
+
+(note the order: "first do \(g\), then do \(f\) ") and every symmetry is invertible, so that for every \(f\) there is \(f^{-1}\) such that
+
+\[
+f \circ f^{-1}=f^{-1} \circ f=\mathrm{Id} .
+\]
+
+Since a composition of a map is always associative by definition, the set of symmetries $X$ forms a group under composition.
+\end{definition}
+
+

@@ -1,0 +1,228 @@
+\section{Permutations}
+
+\begin{definition}[Permutation]
+A permutation of the set \(S=\{1,2, \ldots, n\}, n \in \mathbb{N}\) is a bijection \(\sigma: S \rightarrow S\), often written
+
+\[
+\left(\begin{array}{cccc}
+1 & 2 & \cdots & n \\
+\sigma(1) & \sigma(2) & \cdots & \sigma(n)
+\end{array}\right) .
+\]
+\end{definition}
+
+\begin{definition}[Cycle]
+  A cycle (or \(k\)-cycle) is a permutation \(\sigma\) such that for some \(1 \leq k \leq n\) we have
+
+\[
+\sigma\left(a_1\right)=a_2, \sigma\left(a_2\right)=a_3, \ldots, \sigma\left(a_{k-1}\right)=a_k, \sigma\left(a_k\right)=a_1,
+\]
+
+and such that \(\sigma(a)=a\) for all \(a \notin\left\{a_1, \ldots, a_k\right\}\). We denote the cycle above as
+
+\[
+\left(\begin{array}{llll}
+a_1 & a_2 & \cdots & a_k
+\end{array}\right) .
+\]
+
+A cycle of length 2 is called a transposition.
+\end{definition}  
+
+Let us look at some examples:
+
+\begin{example}
+  
+\begin{itemize}\item[-] A 3-cycle: \(\left(\begin{array}{llllll}1 & 2 & 3 & 4 & 5 & 6 \\ 1 & 5 & 3 & 4 & 6 & 2\end{array}\right)=(256)=(562)=(625)\). Note that we omit fixed points from the cycle notation, and the same cycle can be written in several different ways.
+\item[-] A 2 -cycle \(\left(i_1 i_2\right)\), i.e. a transposition, e.g., \(\left(\begin{array}{llll}1 & 2 & 3 & 4 \\ 3 & 2 & 1 & 4\end{array}\right)=(13)\).
+\item[-] Two cycles are disjoint if their members do not intersect, e.g. when \(n=5\), (135) and (24) are disjoint, but (135) and (124) are not.
+\end{itemize}
+\end{example}
+
+\begin{remark}
+  From the examples, we note two important things:
+
+\begin{itemize}
+  \item We can omit fixed points from the cyle notation and we can rewrite the same cycle in several ways
+  \item Cycles are disjoint if their members do not intersect
+\end{itemize}
+
+\end{remark}
+
+\begin{proposition}
+  For any \(n \in \mathbb{N}\) the set of permutations \(\sigma:\{1, \ldots, n\} \rightarrow\{1, \ldots, n\}\) is a group under composition, called the symmetric group \(S_n\). The order of \(S_n\) is \(n!\). 
+\end{proposition}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+Now lets look at how we can do compositions of permutations:
+
+\begin{example}
+Let \(n=4, \sigma=\left(\begin{array}{llll}1 & 2 & 3 & 4 \\ 2 & 3 & 1 & 4\end{array}\right)\) and \(\tau=\left(\begin{array}{llll}1 & 2 & 3 & 4 \\ 1 & 4 & 3 & 2\end{array}\right)\). Then
+
+\[
+\sigma \circ \tau=\left(\begin{array}{llll}
+1 & 2 & 3 & 4 \\
+2 & 4 & 1 & 3
+\end{array}\right) .
+\]
+
+
+Recall that the permutations are maps, so composing \(\sigma \circ \tau\), means "first do \(\tau\), then do \(\sigma\) ". The way to compute the answer is to start with 1 and check that \(\tau(1)=1\); then \(\sigma(1)=2\), so that \((\sigma \circ \tau)(1)=2\). Next, 2 is sent to 4 by \(\tau\), and 4 is sent to 4 by \(\sigma\). Thus \((\sigma \circ \tau)(2)=4\). Similarly for 3 and 4.
+\end{example}
+
+We may also wish to write permutations as products of disjoint cycles:
+
+\begin{example}
+Let \(n=10\). In \(S_{10}\) we have
+
+\[
+\left(\begin{array}{cccccccccc}
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+5 & 3 & 2 & 1 & 4 & 8 & 9 & 7 & 6 & 10
+\end{array}\right)=(154) \circ(23) \circ(6879) \circ(10) .
+\]
+
+The way to find this is to start with 1 . We have \(1 \mapsto 5 \mapsto 4 \mapsto 1\), so the first cycle is (154). Then start with the first number that has not yet appeared, that is, 2. We have \(2 \mapsto 3 \mapsto 2\), so the next cycle is (23), and so on. Here we think of each of the four cycles on the right as the bijection of \(\{1, \ldots, 10\}\) which only affects the members of that cycle and leaves all other integers fixed.
+\end{example}
+
+And we will write multpilication of two cycles as written in the following:
+
+\begin{example}
+Let \(\sigma=(12), \tau=(13) \in S_3\). Then
+
+\[
+\sigma \circ \tau=\sigma \tau=(12)(13)=\left(\begin{array}{lll}
+1 & 2 & 3 \\
+3 & 1 & 2
+\end{array}\right)=(132) .
+\]
+
+Here is how to understand this: Start with 1. As before, we need to begin with the \(\tau\) : it sends 1 to 3. Then check what \(\sigma\) does to 3: it fixes 3. Thus \(\sigma \tau\) sends 1 to 3. Next, \(\tau(2)=2\) and \(\sigma(2)=1\), so \(\sigma \tau(2)=1\). Finally, \(\tau(3)=1\) and \(\sigma(1)=2\), so \(\sigma \tau(3)=2\).
+
+Another example, is
+
+\[
+(5243)(431)=(13)(245) .
+\]
+
+This was done as follows. Start with 1 , read from the right, and find the first cycle where 1 appears, that is, (431). It sends 1 to 4. Then move left to the next cycle where 4 appears. It sends 4 to 3. There are no more cycles, so we stop. thus \(1 \mapsto 4 \mapsto 3\), so \(1 \mapsto 3\) and we get (13). Now repeat with 3: the first cycle (from the right) maps 3 to 1, and we stop. We have our first cycle. Next, continue with the next number which has not yet appeared, in the answer, that is, 2. It is not contained in the first cycle (from the right), and the second one maps 2 to 4. Repeat with 4, which is mapped to 3 , and then 3 is mapped to 5. Thus 4 is mapped to 5. Finally, 5 is mapped to 2, and we have the second cycle. We have used up all the numbers which appeared, so we stop.
+\end{example}
+
+\begin{proposition}\emph{}
+  
+\begin{itemize}\item[i)] Disjoint cycles commute with each other.
+\item[ii)] Every permutation is a product of disjoint cycles, and this is unique up to the order of the cycles and the different ways to write a cycle.
+\end{itemize}
+\end{proposition}
+
+\begin{example}
+Write \((125)(4689)\) as a product of transpositions (i.e., 2 -cycles). We can do one at a time:
+
+\[
+\begin{aligned}
+(125) & =(12)(25) \\
+(4689) & =(46)(68)(89) .
+\end{aligned}
+\]
+\end{example}
+
+\begin{proposition}
+Every permutation is a product of transpositions (but not uniquely).
+\end{proposition}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\begin{corollary}
+  \(S_n\) is generated by transpositions.
+\end{corollary}
+
+\section{Computations with Permutations}
+
+\begin{example} \emph{}
+  
+\begin{itemize}
+
+  \item[-] \textbf{Order of Permutations} Let \(\sigma=(241) \in S_5\). Then \(\sigma(1)=2\) and \(\sigma(2)=4\), so if we compose \(\sigma\) with itself, that is, \(\sigma^2\) we get a permutation which sends \(1 \mapsto 4\). Similarly, \(\sigma^2(2)=1\) and \(\sigma^2(4)=2\), that is,
+
+\[
+\sigma^2=(142) .
+\]
+
+Moreover, if we take \(\sigma^3\), then is the map \(1 \mapsto 4 \mapsto 1,2 \mapsto 1 \mapsto 2,4 \mapsto 2 \mapsto 4\), that is \(\sigma^3=e\), so \(\sigma\) has order 3.
+\item[-] \textbf{Generalising the Idea} More generally, any \(k\)-cycle \(\sigma=\left(a_1 a_2 \cdots a_k\right)\) has order \(k\) because \(\sigma^2\left(a_1\right)=a_3, \sigma^2\left(a_2\right)=a_4, \ldots\), \(\sigma^2\left(a_k\right)=a_2\) and in general:
+
+\[
+\sigma^m\left(a_1\right)=a_{1+m}, \sigma^m\left(a_2\right)=a_{2+m}, \ldots, \sigma^m\left(a_k\right)=a_m,
+\]
+
+where the indices \(1+m, \ldots, m\) should be taken \(\bmod k\), that is, once an index reaches \(k+1\), we replace it by 1 , and so on.
+\end{itemize}
+\end{example}
+
+\begin{lemma}
+Let \(\sigma=\sigma_1 \cdots \sigma_m \in S_n\), where \(\sigma_1, \ldots, \sigma_m\) are disjoint cycles of length \(k_1, k_2, \ldots, k_m\). Then \(\operatorname{ord}(\sigma)=\operatorname{lcm}\left(k_1, \ldots, k_m\right)\).
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof} 
+
+\begin{definition}[Conjugate Elements]
+Two elements \(g, g^{\prime}\) in a group \(G\) are called conjugate in \(G\) to each other if there is an \(h \in G\) such that \(h g h^{-1}=g^{\prime}\).
+\end{definition}
+
+\begin{lemma}
+Let \(\sigma=\left(a_1 a_2 \ldots a_k\right) \in S_n\) be a cycle and let \(\lambda \in S_n\) be any permutation. Then
+
+\[
+\lambda \sigma \lambda^{-1}=\left(\lambda\left(a_1\right) \lambda\left(a_2\right) \ldots \lambda\left(a_k\right)\right) .
+\]
+\end{lemma}
+
+\begin{proofidea}
+  
+\end{proofidea}
+
+\begin{formalproof}
+  
+\end{formalproof}
+
+\begin{example}
+Let \(\sigma=(124) \in S_6\) and \(\lambda=(25) \in S_6\). Then
+
+\[
+\lambda \sigma \lambda^{-1}=(25)(124)(25)=(154)=(\lambda(1) \lambda(2) \lambda(4)) .
+\]
+\end{example}
+  
+\begin{example}
+\(S_3\) is generated by (12) and (23). Indeed,
+
+\[
+\begin{aligned}
+(12)^2 & =e, \\
+(12)(23) & =(123), \\
+(123)^2 & =(132), \\
+(132)(23) & =(13),
+\end{aligned}
+\]
+
+and since \(S_3\) has six elements, we have obtained all of them.
+\end{example}

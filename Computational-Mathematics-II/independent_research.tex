@@ -1,4 +1,4 @@
-\documentclass[a4paper]{report}
+\documentclass[a4paper,12pt]{report}
 
 \def\npart {II}
 \def\nterm {Michaelmas}
@@ -59,6 +59,491 @@ We take \(\phi \rightarrow \phi_{\pm}\) as \(x\rightarrow \pm \infty\), where th
   \]
   where \(\phi_{-}<\phi_{+}\) and \(U(\phi_{\pm})=0\). An anti-kink is a solution satisfying the same conditions but with \(\phi_{-}>\phi_{+}\).
 \end{definition}
+
+\subsection{The Energy Density}
+
+For this project, we will be investigating the kinks of the \(\phi^4\) theory. This is the theory using the potential energy density as:
+
+\[
+U(\phi)=\frac{1}{2}\left(1-\phi^2\right)^2 
+.\] 
+
+This energy density is a scalar field, $\phi = \phi(x,t)$ that assigns a scalar to every point in space, with that number changing as time progresses. This density is always non negative and has sollutions at:
+
+\[
+\phi=-1, \quad \phi=+1 .
+\] 
+
+These solutions are vacuum states of the theory and form a double-well potential when we graph it.Physically, if the field is sitting at either \(\phi=-1\) or \(\phi=+1\), it is in a state of minimum potential energy. It is energetically unfavourable for the field to remain somewhere between these two values. This gives us the foundation for understanding kinks.
+
+\subsection{The Field Equation}
+
+We mentioned that we are using the equation:
+
+\[\frac{\partial^2 \phi}{\partial t^2}=\frac{\partial^2 \phi}{\partial x^2}-\frac{d U}{d \phi},\]
+
+but we now have an expression we are using for \(U\). If we differentiate this we get:
+
+\[\frac{d U}{d \phi}=-2 \phi\left(1-\phi^2\right),\]
+
+which can be substituted in and rearranged to produce:
+
+\[\frac{\partial^2 \phi}{\partial t^2} = \frac{\partial^2 \phi}{\partial x^2} +2 \phi (1-\phi^2).\]
+
+This is the nonlinear wave equation which we will solve numerically for exercise one.
+
+\chapter{Kink Theory}
+\section{What actually is a kink?}
+
+Now that we have estabilished a definition for a kink, let us examine what we mean more carefully.Consider a field configuration in which:
+
+\[
+\lim _{x \rightarrow-\infty} \phi(x)=-1
+\]
+
+and
+
+\[
+\lim _{x \rightarrow+\infty} \phi(x)=+1 .
+\]
+
+In other words, the field begins in one vacuum state on the far left and ends the other vacuum state on the far right.Somewhere in between, it must transition from -1 to +1.
+
+A smooth, localised transition of this ki called a kink. What is defining a kink is that it connects two distinct vacuum states at opposite spatial infinities.
+
+\subsection{Deriving the Exact Static Solution}
+
+Now we have defined a kink, we look for an analytical solution to this model. We begin with a static solution as we can adjust this to account for movement eventually.
+
+
+\textbf{Step 1 : Reduce the PDE to an ODE}
+
+A static solution takes:
+
+\[\frac{\partial \phi}{\partial t} = \frac{\partial^2 \phi}{\partial t^2} = 0.\]
+
+We can substitute this into our equation:
+
+\[0= \frac{\partial^2 \phi}{\partial x^2} +2 \phi (1-\phi^2),\]
+
+\[\frac{\partial^2 \phi}{\partial x^2} = 2 \phi (\phi^2-1).\]
+
+Our PDE has now became an ODE:
+
+\[\frac{d^2 \phi}{dx^2} = 2 \phi (\phi^2-1).\]
+
+\textbf{Step 2 : Reduce the order of the equation}
+
+To reduce the order here, we will want to multiply both sides by $\frac{d \phi}{dx}$:
+
+\[\frac{d^2 \phi}{dx^2}\frac{d \phi}{dx}  = 2 \phi \frac{d \phi}{dx} (\phi^2-1).\]
+
+Both sides of the equation can be wrote as a derivative of some other function:
+
+\[
+  \[\frac{d^2 \phi}{dx^2}\frac{d \phi}{dx} = \frac{d}{dx} (\frac{1}{2} (\frac{d\phi}{dx})^2),\] 
+
+and
+
+\[ 2 \phi \frac{d \phi}{dx} (\phi^2-1) = \frac{d}{dx}(\frac{1}{2}(\phi^2 -1)^2).\]
+
+Using these identities, we can simplify our equation to:
+
+\[\frac{d}{dx} (\frac{1}{2} (\frac{d\phi}{dx})^2) = \frac{d}{dx}(\frac{1}{2}(\phi^2 -1)^2).\]
+
+Which can then be integrated with respect to \(x\):
+
+\[\frac{1}{2} (\frac{d\phi}{dx})^2 =  \frac{1}{2}(\phi^2 -1)^2)+C,\]
+
+or
+
+\[(\frac{d\phi}{dx})^2 =  (\phi^2 -1)^2)+2C.\]
+
+\textbf{Step 3 : Using boundary conditions to find C}
+
+Since a kink connects two vacuum states, we know:
+
+\[\phi(-\infty)=-1, \quad \phi(+\infty)=+1,\]
+
+and the field becomes approximately constant at the end points so:
+
+\[
+\phi^{\prime}(-\infty)=\phi^{\prime}(+\infty)=0 .
+\]
+
+This can be substituted into our equation:
+
+\[
+0=\left(1^2-1\right)^2+2 C .
+\]
+
+Hence,
+
+\[
+C=0 .
+\]
+
+Which means our equation has become:
+
+\[(\frac{d\phi}{dx})^2 =  (1-\phi^2)^2.\]
+
+The reordering of terms on the RHS is to ensure a non-negative number has been square rooted since $\phi \in [-1,1]$. Taking square roots,
+
+\[\frac{d\phi}{dx} =  \pm (1-\phi^2).\]
+
+When we take this equation as positive, we find the function for a kink, when it is negative we get an anti-kink. By solving the positive equation, we can negate it to find the negative equation solution.
+
+\textbf{Step 4 : Separating Variables and solving}
+
+\[
+\frac{d \phi}{d x}=1-\phi^2 .
+\]
+
+Separating variables,
+
+\[
+\frac{d \phi}{1-\phi^2}=d x .
+\]
+
+We can use partial fractions:
+
+\[
+\begin{gathered}
+\frac{1}{1-\phi^2}=\frac{1}{(1-\phi)(1+\phi)} \\
+=\frac{1}{2}\left(\frac{1}{1+\phi}+\frac{1}{1-\phi}\right) .
+\end{gathered}
+\]
+
+Integrating both sides,
+
+\[
+\frac{1}{2} \int\left(\frac{1}{1+\phi}+\frac{1}{1-\phi}\right) d \phi=\int d x
+\]
+
+Therefore,
+
+\[
+\frac{1}{2} \ln \left|\frac{1+\phi}{1-\phi}\right|=x+C_1 .
+\]
+
+Multiplying by two and exponentiating,
+
+\[
+\frac{1+\phi}{1-\phi}=A e^{2 x},
+\]
+
+where \(A=e^{2 C_1}>0\).
+
+Rearranging,
+
+\[
+\begin{gathered}
+1+\phi=A e^{2 x}(1-\phi) \\
+\phi\left(1+A e^{2 x}\right)=A e^{2 x}-1
+\end{gathered}
+\]
+
+Thus,
+
+\[
+\phi=\frac{A e^{2 x}-1}{A e^{2 x}+1} .
+\]
+
+Dividing the numerator and denominator by \(A e^{2 x}\),
+
+\[
+\phi=\frac{1-A^{-1} e^{-2 x}}{1+A^{-1} e^{-2 x}}
+\]
+
+Recall the identity
+
+\[
+\tanh (z)=\frac{1-e^{-2 z}}{1+e^{-2 z}}
+\]
+
+Setting
+
+\[
+A^{-1} e^{-2 x}=e^{-2\left(x-x_0\right)}
+\]
+
+gives
+
+\[
+A=e^{2 x_0} .
+\]
+
+Therefore,
+
+\[
+\phi_K(x)=\tanh \left(x-x_0\right) .
+\]
+
+This is the exact static kink solution. The anti-kink solution is therefore:
+
+
+\[
+\phi_{\overline{K}(x)}=\tanh \left(x-x_0\right) .
+\]
+\subsection{Intepreting our Analytical Solution}
+
+So our analytical solution for a kink is:
+
+\[
+\phi_K(x)=\tanh \left(x-x_0\right)
+\]
+
+where \(x_0\) determines the position of the kink. The kink is the transition from \(-1\) on the left vacuum to \(+1\) on the right vacuum. For example, if \(x_0=0\),
+
+\[
+\phi_K(x)=\tanh (x) .
+\]
+
+This function has exactly the behaviour we want:
+
+\[
+\begin{aligned}
+& \lim _{x \rightarrow-\infty} \tanh (x)=-1, \\
+& \lim _{x \rightarrow+\infty} \tanh (x)=+1 .
+\end{aligned}
+\]
+
+It is also a solution of the static field equation
+
+\[
+\frac{d^2 \phi}{d x^2}=\frac{d U}{d \phi} .
+\]
+
+An analytical solution allows us to test against with our finite difference scheme in MATLAB. All an anti-kink is the transition from \(+1\) on the left vacuum to \(-1\) on the right vacuum.
+
+\section{Why are they called topological solitons}
+
+The word topological refers to a mathematical property of the field configuratio that cannot be changed through a smooth deformation without changing its boundary conditions or passing through a configuration of infinite energy.
+
+A finite-energy field must approach one of the vacuum states as \(x \rightarrow \pm \infty\) because otherwise its potential energy would remain non-zero over an infite spatial region.
+
+So kinks can have their shape gradually distorted but it must preserve its boundary conditions. This gives the kink a degree of stability that ordinary waves do not necessarily possess. Subsequently, it is also why these objects can behave like particles.
+
+\subsection{Rest energy of a kink}
+
+The field has an energy density of:
+
+\[
+\mathcal{E}=\frac{1}{2} \phi_t^2+\frac{1}{2} \phi_x^2+U(\phi) .
+\]
+
+For a static kink, \(\phi_t=0\), so
+
+\[
+E=\int_{-\infty}^{\infty}\left[\frac{1}{2} \phi_x^2+\frac{1}{2}\left(1-\phi^2\right)^2\right] d x
+\]
+
+Substituting the analytical solution,
+
+\[
+\phi(x)=\tanh (x),
+\]
+
+gives
+
+\[
+\phi_x=\operatorname{sech}^2(x) .
+\]
+
+Hence,
+\[
+\mathcal{E}=\operatorname{sech}^4(x) .
+\]
+
+Integrating:
+
+\[
+E_K=\int_{-\infty}^{\infty} \operatorname{sech}^4(x) d x .
+\]
+
+Therefore,
+
+\[
+E_K=\frac{4}{3} .
+\]
+
+This is the rest energy of an isolated kink in abritrary units.
+
+\section{Moving Kinks}
+
+A moving kink can be obtained by applying a Lorentz transformation to the static solution:
+
+\[\phi_K(x, t)=\tanh \left(\gamma\left(x-v t-x_0\right)\right)\]
+
+where
+
+\[
+\gamma=\frac{1}{\sqrt{1-v^2}} .
+\]
+Here:
+\begin{itemize}
+\item[-] \(v\) is the kink's velocity.
+\item[-] \(x_0\) is its initial position.
+\item[-] \(\gamma\) is the Lorentz factor.
+\end{itemize}
+
+The anti-kink moving with velocity \(v\) is
+
+\[
+\phi_{\bar{K}}(x, t)=-\tanh \left(\gamma\left(x-v t-x_0\right)\right) .
+\]
+
+\subsection{Lorentz Contraction}
+
+Since the argument on the RHS contains the Lorenz factor,as \(v\) increases towards the speed of light, the Lorentz factor will increase towards infinity. Thus the kink will become increasingly narrow in the spatial direction. 
+
+\subsection{Obtaining a Kink}
+
+There are now two ways of obtaining a kink:
+\begin{itemize}
+\item[1.] Numerically solve the nonlinear PDE.
+\item[2.] Evaluate the exact analytical solution.
+\end{itemize}
+
+Allowing us to compare the two. A good numerical implementation should allow us to implement a numerical simulation with a moving kink. We can then compare the numerical field against the exact analytical solution of the Lorentz boosted function. The difference between these solutions measures your numerical error.
+
+\chapter{Kink-Anti-Kink collisions}
+\section{The Problem}
+
+Now we have estabilished Kinks, we investigate the main physical problem in the project. Two solitons are initialised, a kink at \(x=-5\) moving to the right and an anti kink at \(x=5\) moving to the left. They collide and interact, our task is to find out how their collision depends on their initial velocity.
+
+\subsection{Constructing initial conditions}
+
+The kink is
+
+\[
+\phi_K(x, t)=\tanh (\gamma(x+5-v t)) .
+\]
+
+It starts at \(x=-5\) and moves right. The anti-kink is
+
+\[
+\phi_{\bar{K}}(x, t)=-\tanh (\gamma(x-5+v t)) .
+\]
+
+It starts at \(x=5\) and moves left. We can combine them using
+
+\[
+\phi(x, t)=\phi_K(x, t)+\phi_{\bar{K}}(x, t)-1 .
+\]
+
+We subtract \(1\) to ensure the field approaches $-1$ at both vacuums, while approaching $+1$ between the kink and anti-kink. At the initial time, this becomes:
+
+\[
+\phi(x, 0)=\tanh (\gamma(x+5))-\tanh (\gamma(x-5))-1 .
+\]
+
+You also need an initial velocity field:
+
+\[
+\phi_t(x, 0)=-v \gamma \operatorname{sech}^2(\gamma(x+5))-v \gamma \operatorname{sech}^2(\gamma(x-5)) .
+\]
+
+These two expressions provide the initial data for your numerical PDE solver.
+
+\subsection{What can happen during the collision?}
+
+\begin{enumerate}
+  \item The kink and anti-kink annihilate into radiation
+  \item They collide and separate again
+  \item They become trapped in an oscillating configuration
+\end{enumerate}
+
+\subsection{Why does the initial velocity matter?}
+
+Suppose the initial velocity was low for both solitons. They have very little kinetic energy available during the collision. Interacting with one another can result in capture, with energy transferred into internal oscillations and radiation.
+
+Now suppose the opposite, they approach one another with considerably more kinetic energy. They may collide and separate, escaping one another rather than becoming trapped.However, the behaviour is not simply a clean division between low-speed annihilation and high-speed escape.
+
+\subsection{Resonance Windows}
+
+At certain intermediate velocities, the kink and anti-kink can collide, separate temporarily, collide again and finally escape. These are often called two-bounce windows.
+
+The kink has an internal vibrational mode, sometimes called its shape mode. During a collision, some of the translational kinetic energy can be transferred into this internal vibration.
+
+If the kinks separate and then return, energy can potentially be transferred back into their translational motion. If the timing is favourable, they recover enough energy to escape.
+
+The outcome therefore depends not just on how much energy the system has, but also on the timing and phase of the internal oscillation.
+
+\chapter{Theory to Practice}
+\section{How can we apply this theory into practice?}
+
+We are first asked to solve the nonlinear PDE numerically using finite differences. We have the equation:
+
+\[\phi_{t t}=\phi_{x x}+2 \phi\left(1-\phi^2\right) .\]
+
+We cannot generally obtain an exact anakytical solution for the collision. We must first discretise space and time:
+
+\subsection{Discretising Space and Time}
+
+Choose a finite spatial interval
+
+\[
+-L \leq x \leq L
+\]
+
+and divide it into equally spaced points:
+
+\[
+x_i=-L+i \Delta x .
+\]
+
+Similarly, define time steps
+
+\[
+t_n=n \Delta t .
+\]
+
+Your numerical approximation is
+
+\[
+\phi_i^n \approx \phi\left(x_i, t_n\right) .
+\]
+
+Using central finite differences,
+
+\[
+\phi_{t t} \approx \frac{\phi_i^{n+1}-2 \phi_i^n+\phi_i^{n-1}}{\Delta t^2}
+\]
+and
+
+\[
+\phi_{x x} \approx \frac{\phi_{i+1}^n-2 \phi_i^n+\phi_{i-1}^n}{\Delta x^2} .
+\]
+
+Substituting these into the PDE gives
+
+\[
+\begin{aligned}
+\phi_i^{n+1}= & 2 \phi_i^n-\phi_i^{n-1} \\
+& +\frac{\Delta t^2}{\Delta x^2}\left(\phi_{i+1}^n-2 \phi_i^n+\phi_{i-1}^n\right) \\
+& +2 \Delta t^2 \phi_i^n\left(1-\left(\phi_i^n\right)^2\right) .
+\end{aligned}
+\]
+
+This allows you to calculate the field at the next time step using the current and previous time steps.
+
+\subsection{Choosing Resolutions}
+
+For the standard explicit scheme, the wave-equation CFL condition is
+
+\[
+\frac{\Delta t}{\Delta x} \leq 1
+\]
+
+in units where the wave speed is 1. In practice, you should use a safety margin rather than operating directly at the stability limit. For example, you might investigate
+
+\[
+L=20, \quad \Delta x=0.05, \quad \Delta t=0.025 .
+\]
+
+These are reasonable starting values, not universal optimal choices. Testing whether reducing the grid spacing here
+
 
 \end{document}
 
